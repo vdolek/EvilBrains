@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ACTIONLINT_IMAGE: rhysd/actionlint:1.7.12
+
+jobs:
+  # One job: a private repository pays every job as a whole minute
+  ci:
+    name: Lint, Build and Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - name: Check instruction length limits
+        run: node .github/scripts/check-instruction-limits.ts
+
+      - name: Test the scripts
+        run: node --test scripts/*.test.mjs
+
+      - name: Check the base and the templates
+        run: node scripts/sync.mjs lint
+
+      - name: Check that this repository follows its own base
+        run: node scripts/sync.mjs check EvilBrains .
+
+      - name: Check the shell scripts
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck
+
+      - name: Check the workflows
+        run: |
+          git ls-files -z '*/workflows/*.yml' \
+            | xargs -0 docker run --rm --volume "$PWD:/repo:ro" --workdir /repo "$ACTIONLINT_IMAGE" -no-color
