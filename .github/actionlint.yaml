@@ -1,0 +1,5 @@
+paths:
+  # The template calls the CI.yml of its target repository; actionlint reads this repository's.
+  templates/common/.github/workflows/Docker.yml:
+    ignore:
+      - '"workflow_call" event trigger is not found'

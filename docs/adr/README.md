@@ -1,0 +1,63 @@
+# ADR — záznamy rozhodnutí
+
+ADR (architecture decision record) zapisuje jedno významné rozhodnutí: co platí, proč a z čeho se
+vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na to.
+
+## Pravidla
+
+- Významné je rozhodnutí, které určuje tvar aplikace nebo způsob práce a jehož změna by se dotkla
+  víc míst než jednoho souboru.
+- Nové nebo změněné významné rozhodnutí má ADR ve stejném pull requestu jako změna sama.
+- ADR vzniká ze šablony [0000-sablona.md](0000-sablona.md) a píše se česky.
+- Soubor je `NNNN-slug.md`, slug bez diakritiky. Číslo se nemění a znovu nepoužívá.
+- Změněné rozhodnutí je nové ADR a původní dostane stav `Nahrazeno ADR-NNNN`. Rozhodnutí, které
+  přestalo platit bez náhrady, dostane stav `Zrušeno`. Upřesnění, které rozhodnutí nemění, se zapíše
+  do stávajícího ADR.
+- Když nové ADR nahradí jen část staršího, starší dál platí a u dotčeného bodu na nové odkáže.
+- ADR říká jen to, co je známé. Co známé není, tak označí.
+- ADR mluví jen o tomto repozitáři. Neobsahuje osobní údaje ani tajemství, příklady jsou smyšlené.
+
+## Pole
+
+- **Datum rozhodnutí** je den, kdy rozhodnutí vstoupilo do větve `master`.
+- **Oblast** je jedna z oblastí níže.
+- **Důvod** říká, odkud je důvod rozhodnutí:
+  - `doložený`: je zapsaný ve zdrojích ADR;
+  - `potvrzený vlastníkem`: řekl ho nebo potvrdil vlastník a v repozitáři jinde není;
+  - `odvozený`: nikde zapsaný není. ADR ho odvozuje z kódu a souvislostí a označuje to.
+
+## Oblasti
+
+- Produkt a rozsah
+- Architektura
+- Data
+- API a integrace
+- Frontend a UI
+- Bezpečnost a přihlášení
+- Testování a kvalita
+- CI, verze a závislosti
+- Nasazení a provoz
+- Telemetrie
+- Práce s AI
+- Dokumentace a pravidla repozitáře
+
+## Rejstřík
+
+| ADR | Rozhodnutí | Oblast | Datum | Stav |
+| --- | --- | --- | --- | --- |
+| [0001](0001-spolecny-zaklad-a-kopie.md) | Společný základ je vzor a každý repozitář má vlastní kopii | Dokumentace a pravidla repozitáře | 2026-12-26 | Platí |
+| [0002](0002-repozitar-mluvi-jen-o-sobe.md) | Repozitář aplikace mluví jen o své aplikaci | Dokumentace a pravidla repozitáře | 2026-12-26 | Platí |
+| [0003](0003-kod-se-nesdili.md) | Kód se mezi aplikacemi nesdílí | Architektura | 2026-12-26 | Platí |
+| [0004](0004-co-zustava-ruzne.md) | Technologie frontendu a vzhled zůstávají různé | Frontend a UI | 2026-12-26 | Platí |
+| [0005](0005-jazyk-a-styl-textu.md) | Dokumentace je česky, kód a historie gitu anglicky, texty na GitHubu dvojjazyčně | Dokumentace a pravidla repozitáře | 2026-12-26 | Platí |
+| [0006](0006-pull-requesty-review-a-slucovani.md) | Změna jde pull requestem po review od AI a slučuje ji jen vlastník | Práce s AI | 2026-12-26 | Platí |
+| [0007](0007-plan-kresba-a-rada-pull-requestu.md) | Větší změna má schválený plán a kresbu, jde řadou pull requestů a opravy patří do původních commitů | Práce s AI | 2026-12-26 | Platí |
+| [0008](0008-stitky-stavu-pull-requestu.md) | Stav práce AI na pull requestu a issue nese jeden štítek a udržuje ho workflow | Práce s AI | 2026-12-26 | Platí |
+| [0009](0009-instrukce-pro-ai.md) | Instrukce pro AI jsou krátká pravidla v repozitáři a mění je jen vlastník | Práce s AI | 2026-12-26 | Platí |
+| [0010](0010-zaznamy-rozhodnuti.md) | Významná rozhodnutí se zapisují jako ADR se stejnou šablonou a pravidly | Dokumentace a pravidla repozitáře | 2026-12-26 | Platí |
+| [0011](0011-ci-a-zavislosti.md) | CI má nejmenší oprávnění a akce připnuté na commit, závislosti hlídá Dependabot | CI, verze a závislosti | 2026-12-26 | Platí |
+| [0012](0012-image-verze-a-vydani.md) | Aplikace je jeden image, verzi určuje tag vydání a edge se týdně sestavuje znovu | CI, verze a závislosti | 2026-12-26 | Platí |
+| [0013](0013-produkce-a-staging.md) | Aplikace má produkci a staging a nasazuje se sama; schválením produkce je vydání | Nasazení a provoz | 2026-12-26 | Platí |
+| [0014](0014-verejne-repozitare-bez-licence.md) | Repozitáře aplikací jsou veřejné ke čtení, bez licence k užití a bez skutečných dat | Dokumentace a pravidla repozitáře | 2026-12-26 | Platí |
+| [0015](0015-kod-a-testy.md) | Čitelný kód má přednost před obranným a testuje se jen to, co hlídá skutečnou chybu | Testování a kvalita | 2026-12-26 | Platí |
+| [0016](0016-telemetrie-otlp.md) | Aplikace se serverem posílá logy a trasy přes OTLP | Telemetrie | 2026-12-26 | Platí |

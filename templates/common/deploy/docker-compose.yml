@@ -1,0 +1,19 @@
+name: "@@APP@@"
+
+services:
+  app:
+    image: ghcr.io/vdolek/@@APP@@:${@@ENV@@_TAG:-latest}
+    restart: unless-stopped
+    # The application listens on 8080 as a non-root user and needs no capability.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      # Every interface, for a reverse proxy on another machine.
+      - "${@@ENV@@_PORT:-8080}:8080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
