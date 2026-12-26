@@ -15,21 +15,29 @@ Aplikace běží jako kontejner z veřejného registru a z běžící aplikace m
 - Jiné sestavení než vydání má verzi `<poslední vydání>-edge.<počet commitů>`, místní `0.0.0`.
 - `GET /version` vrací verzi, commit, jeho datum a datum sestavení, bez přihlášení. Aplikace verzi
   nenápadně ukazuje a po kliknutí otevře podrobnosti.
-- `edge` se v pondělí sestaví bez cache, aby dostal opravy základních image.
+- `edge` se v pondělí sestaví bez cache, aby dostal opravy základních image. Dělá to vlastní
+  workflow `weekly-edge.yml`, které volá `Docker.yml`.
+- Sestavení z jedné větve čekají ve frontě, takže se žádné neztratí a starší commit nepřepíše
+  novější `edge`.
 - Vydání nečte sdílenou cache, do které může zapsat kterékoli workflow repozitáře.
 - Image má prohlášení o původu uložené na GitHubu.
 
 ## Zvažované alternativy
 
+- Týdenní plán přímo v `Docker.yml`: GitHub vypne workflow s plánem po 60 dnech bez aktivity
+  v repozitáři; s ním by přestala vycházet i vydání.
 - Verze v souboru repozitáře. Odvozeno: každé vydání by bylo commit navíc.
 - `/version` jen po přihlášení: vlastník ho chce veřejné.
 
 ## Důsledky
 
 - Týdenní sestavení opraví jen staging. Produkce opravy dostane s dalším vydáním.
+  Když na stagingu běží vydání ze stejného commitu, týdenní `edge` ho nenahradí.
+- Po 60 dnech bez aktivity se týdenní sestavení zastaví, dokud ho někdo znovu nezapne.
 - Sestavení `edge` potřebuje v historii aspoň jeden tag `v*`.
 
 ## Zdroje
 
-- [Docker.yml](../../templates/common/.github/workflows/Docker.yml)
+- [Docker.yml](../../templates/common/.github/workflows/Docker.yml) a
+  [weekly-edge.yml](../../base/app/.github/workflows/weekly-edge.yml)
 - Rozhodnutí vlastníka z 2026-12-26, mimo repozitář

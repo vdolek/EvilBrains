@@ -3,3 +3,9 @@ paths:
   templates/common/.github/workflows/Docker.yml:
     ignore:
       - '"workflow_call" event trigger is not found'
+      # actionlint 1.7.12 does not know concurrency.queue yet
+      - 'unexpected key "queue" for "concurrency" section'
+  # Docker.yml stands in the target repository, not here.
+  base/app/.github/workflows/weekly-edge.yml:
+    ignore:
+      - 'could not read reusable workflow file'
