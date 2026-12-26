@@ -38,6 +38,15 @@ Původ image ověří `gh attestation verify oci://ghcr.io/vdolek/@@APP@@ --repo
 
 <Každá proměnná prostředí: výchozí hodnota, zda je to tajemství a co mění.>
 
+## Výměna klíčů
+
+Klíč se mění při podezření na únik nebo při vypršení.
+
+| Klíč | Postup | Co se výměnou rozbije |
+| --- | --- | --- |
+| `DOCKER_HOME_TOKEN` | Nový fine-grained token do tajemství repozitáře, starý zrušit | Bez platného tokenu se nic nenasadí |
+| <proměnná> | <postup> | <dopad> |
+
 ## Reverzní proxy
 
 <Co aplikace od proxy čeká a kterým adresám věří. TLS končí na proxy.>

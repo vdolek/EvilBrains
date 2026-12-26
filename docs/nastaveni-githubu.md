@@ -27,6 +27,19 @@ Vlastní pull request vlastník schválit nemůže, proto ho zakládá jiný ú�
 - *Workflow permissions*: **Read repository contents and packages permissions**.
 - **Allow GitHub Actions to create and approve pull requests** vypnuto.
 
+## Advanced Security
+
+Podle [ADR-0017](adr/0017-zranitelnosti-a-klice.md). Všechny repozitáře:
+
+- **Dependabot alerts**, **Malware alerts**, **Dependabot security updates** a **Grouped security
+  updates** zapnuté; docker-home jen upozornění.
+
+Navíc veřejné repozitáře:
+
+- **Private vulnerability reporting** zapnuté.
+- **Secret Protection** a **Push protection** zapnuté.
+- **CodeQL analysis** → *Set up* → *Default*, všechny jazyky.
+
 ## Štítky
 
 [labels.json](../github/labels.json) drží štítky stavu pull requestů a issues. Založí je:

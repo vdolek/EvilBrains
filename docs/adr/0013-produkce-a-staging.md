@@ -25,7 +25,8 @@ Nové funkce se mají zkoušet, aniž by zasáhly data, která se skutečně pou
 ## Důsledky
 
 - Aplikace potřebuje token, který smí spustit workflow v docker-home.
-- Chybné vydání se dostane do produkce bez zastávky. Návrat po migraci databáze rozhodnutý není.
+- Chybné vydání se dostane do produkce bez zastávky. Návrat po
+  migraci databáze se předem neřeší ([ADR-0019](0019-navrat-verze-a-dohled.md)).
 - Zálohy se řeší zvlášť.
 
 ## Zdroje
