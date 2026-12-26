@@ -1,0 +1,10 @@
+# Local Claude Code state
+.claude/worktrees/
+.claude/settings.local.json
+.claude/allow-meta-edits
+
+# Local secrets
+.env*
+!.env.example
+
+node_modules/
