@@ -12,7 +12,7 @@ cd "${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}/s
 
 log() { echo "[session-start] $*"; }
 
-PNPM_SPEC=$(node -p 'require("./package.json").packageManager')
+PNPM_SPEC=$(node -p 'require("./package.json").packageManager ?? process.exit(1)')
 readonly PNPM_SPEC
 if [ "pnpm@$(pnpm --version 2>/dev/null || true)" != "$PNPM_SPEC" ]; then
     log "installing $PNPM_SPEC"
