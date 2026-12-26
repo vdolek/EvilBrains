@@ -1,6 +1,6 @@
 # ADR-0018: Podporují se poslední verze Chrome, Edge a Safari a základ přístupnosti
 
-- **Stav:** Platí
+- **Stav:** Nahrazeno ADR-0021
 - **Datum rozhodnutí:** 2026-12-26
 - **Oblast:** Frontend a UI
 - **Důvod:** potvrzený vlastníkem
