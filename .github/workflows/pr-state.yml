@@ -89,24 +89,28 @@ jobs:
             }
 
             const target = payload.pull_request ?? payload.issue;
-            if (payload.action === 'closed') {
-              for (const name of target.labels.map((label) => label.name)) {
-                if ([...STATE, 'ci-failed'].includes(name)) await remove(target.number, name);
-              }
-              return;
-            }
-
             const isIssue = !payload.pull_request && !payload.issue.pull_request;
             // The labels in the event may be outdated by now
             const { data: item } = isIssue
               ? await github.rest.issues.get({ ...repo, issue_number: target.number })
               : await github.rest.pulls.get({ ...repo, pull_number: target.number });
+            if (payload.action === 'closed') {
+              // Reopened in the meantime: its own run decides
+              if (item.state === 'open') return;
+              // A label added after the close stays
+              const now = item.labels.map((label) => label.name);
+              for (const { name } of target.labels) {
+                if ([...STATE, 'ci-failed'].includes(name) && now.includes(name)) await remove(item.number, name);
+              }
+              return;
+            }
             if (item.state !== 'open') return;
             if (!isIssue && (item.head.repo?.full_name !== item.base.repo.full_name
               || !item.head.ref.startsWith('claude/'))) return;
             const labels = item.labels.map((label) => label.name);
             const present = labels.filter((name) => STATE.includes(name));
 
+            const isBot = (event) => event.actor?.login === 'github-actions[bot]';
             const listEvents = () => github.paginate(github.rest.issues.listEvents, {
               ...repo, issue_number: item.number, per_page: 100,
             });
@@ -115,15 +119,26 @@ jobs:
               if (payload.action === 'labeled') {
                 if (present.length < 2) return;
                 // The label an agent or the owner added last wins, whichever run gets here first
-                const events = await listEvents();
-                const newest = events.findLast((event) => event.event === 'labeled'
-                  && event.actor?.login !== 'github-actions[bot]' && present.includes(event.label.name));
+                const added = (await listEvents()).filter((event) => event.event === 'labeled'
+                  && STATE.includes(event.label.name)
+                  && !(isBot(event) && event.label.name === 'agent-in-progress'));
+                const byHand = added.findLast((event) => !isBot(event));
+                let newest = added.findLast((event) => present.includes(event.label.name));
+                // Only a comment or a red CI after the handover takes the label over
+                const takenOver = byHand?.label.name === 'agent-done' && newest?.label.name === 'waiting-for-agent';
+                if (byHand && !takenOver && present.includes(byHand.label.name)) newest = byHand;
                 if (newest) await setState(item.number, labels, newest.label.name);
               } else if (isIssue) {
-                // Closing took the label of an issue an agent had worked on
-                const handled = (await listEvents())
-                  .some((event) => event.event === 'labeled' && STATE.includes(event.label.name));
-                if (handled && present.length === 0) await setState(item.number, labels, 'waiting-for-agent');
+                // An issue an agent had worked on goes back to it, unless its label is newer than the
+                // reopening, or than the close where an agent took it up first
+                const events = await listEvents();
+                const last = (type, name) => events.findLastIndex((event) => event.event === type
+                  && (!name || event.label.name === name));
+                const current = present
+                  .filter((name) => last('labeled', name) > last(name === 'agent-in-progress' ? 'closed' : 'reopened'))
+                  .sort((a, b) => last('labeled', b) - last('labeled', a))[0];
+                const handled = STATE.some((name) => last('labeled', name) >= 0);
+                if (handled) await setState(item.number, labels, current ?? 'waiting-for-agent');
               } else if (present.length === 0) {
                 await add(item.number, 'agent-in-progress');
                 // A state label added meanwhile wins over the default

@@ -20,7 +20,7 @@ Pull request se otevírá rovnou k review, takže z něj není vidět, zda na n�
   request. Issue, které skončí bez pull requestu, dostane `agent-done`.
 - První štítek dává issue AI nebo vlastník. Workflow pak drží jen jeden, po komentáři vlastníka
   přepne `agent-done` na `waiting-for-agent`, při zavření štítek odebere a po znovuotevření nastaví
-  `waiting-for-agent`. Issue, které štítek nikdy nemělo, se nedotkne.
+  `waiting-for-agent`, pokud na něm AI nepracuje. Issue, které štítek nikdy nemělo, se nedotkne.
 - Aplikace mají jednu verzi workflow. docker-home má vlastní se stejným chováním na pull requestech
   i issues, která kvůli placeným minutám vynechá zbytečné běhy.
 
