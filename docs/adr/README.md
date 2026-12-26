@@ -66,3 +66,4 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0019](0019-navrat-verze-a-dohled.md) | Návrat ke starší verzi po migraci ani dohled se předem neřeší | Nasazení a provoz | 2026-12-26 | Platí |
 | [0020](0020-predkompilovany-image-dotnet.md) | Image .NET aplikace nese předkompilovaný kód | Nasazení a provoz | 2026-12-26 | Platí |
 | [0021](0021-podporovane-prohlizece.md) | Podporují se poslední verze Chrome, Edge a Safari, přístupnost se neřeší | Frontend a UI | 2026-12-26 | Platí |
+| [0022](0022-co-se-loguje.md) | .NET aplikace loguje jeden záznam na požadavek a výsledky, nikdy obsah | Telemetrie | 2026-12-26 | Platí |
