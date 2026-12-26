@@ -14,7 +14,21 @@
 
    Doplní se místa v `<…>`: `CLAUDE.md`, `README.md`, `deploy/README.md`. V `CI.yml` a
    `dependabot.yml` zůstanou jen kroky a skupiny, které aplikace má. V `Docker.yml` se oprávnění
-   volaného CI zúží na ta, která potřebuje. Do `.gitignore` se přidají výstupy sestavení.
+   volaného CI zúží na ta, která potřebuje. U .NET se v `Dockerfile` doplní sestavení
+   frontendu a název assembly ([ADR-0020](adr/0020-predkompilovany-image-dotnet.md)). Do `.gitignore`
+   a `.dockerignore` se přidají výstupy sestavení.
+
+   Projekt hostu v .NET zapíná předkompilaci a nepouští do image vývojové nastavení:
+
+   ```xml
+   <PropertyGroup>
+     <PublishReadyToRun Condition="'$(RuntimeIdentifier)' != ''">true</PublishReadyToRun>
+     <TieredPGO>false</TieredPGO>
+   </PropertyGroup>
+   <ItemGroup>
+     <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
+   </ItemGroup>
+   ```
 4. **První ADR.** K čemu aplikace je, technologie a co se odchyluje od zvyklostí. Pravidla vlastní
    oblasti (data, API, vzhled) mají vlastní soubory v `.claude/rules/`. Limit instrukcí se nastaví
    podle jejich skutečné délky.

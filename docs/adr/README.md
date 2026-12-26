@@ -64,3 +64,4 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0017](0017-zranitelnosti-a-klice.md) | Zranitelnosti hlídá GitHub, klíče se mění jen při úniku nebo vypršení | Bezpečnost a přihlášení | 2026-12-26 | Platí |
 | [0018](0018-prohlizece-a-pristupnost.md) | Podporují se poslední verze Chrome, Edge a Safari a základ přístupnosti | Frontend a UI | 2026-12-26 | Platí |
 | [0019](0019-navrat-verze-a-dohled.md) | Návrat ke starší verzi po migraci ani dohled se předem neřeší | Nasazení a provoz | 2026-12-26 | Platí |
+| [0020](0020-predkompilovany-image-dotnet.md) | Image .NET aplikace nese předkompilovaný kód | Nasazení a provoz | 2026-12-26 | Platí |
