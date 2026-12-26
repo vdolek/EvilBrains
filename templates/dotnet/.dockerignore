@@ -1,0 +1,12 @@
+# Only src/ goes in, minus the secret patterns of .gitignore: mode=max layer caching would carry them
+# into the shared Actions cache.
+*
+!src
+!LICENSE.txt
+
+**/bin
+**/obj
+**/node_modules
+**/.env*
+**/.vs
+**/.idea
