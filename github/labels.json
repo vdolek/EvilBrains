@@ -1,0 +1,6 @@
+[
+  { "name": "agent-in-progress", "color": "FBCA04", "description": "An agent is working on it / Pracuje na něm agent" },
+  { "name": "agent-done", "color": "0E8A16", "description": "Waiting for the owner's review and merge / Čeká na review a sloučení vlastníkem" },
+  { "name": "waiting-for-agent", "color": "1D76DB", "description": "Waiting for an agent to take it over / Čeká, až ho převezme agent" },
+  { "name": "ci-failed", "color": "D93F0B", "description": "CI failed / CI neprošlo" }
+]
