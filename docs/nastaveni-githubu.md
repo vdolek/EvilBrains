@@ -1,0 +1,45 @@
+# Nastavení repozitáře na GitHubu
+
+Kontrolní seznam pro každý repozitář. Nastavení mění vlastník.
+
+## General
+
+- Výchozí větev `master`.
+- Jen **Allow squash merging**, výchozí zpráva **Pull request title and commit details**
+  (`PR_TITLE`, `COMMIT_MESSAGES`): do historie se nedostane český popis pull requestu.
+- **Automatically delete head branches** zapnuto.
+- Issues zapnuté, Wiki a Projects vypnuté.
+
+## Rules → Rulesets
+
+*New ruleset → Import a ruleset*:
+
+- [master.json](../github/rulesets/master.json): jen squash, schválení vlastníkem kódu, uzavřené
+  konverzace, úspěšná kontrola `Lint, Build and Test`, větev nejde smazat ani přepsat. Kontrola se
+  jmenuje podle úlohy v `CI.yml`; docker-home má `validate`.
+- [docs-images.json](../github/rulesets/docs-images.json): větev se snímky nejde smazat ani přepsat.
+  Jen u aplikací.
+
+Vlastní pull request vlastník schválit nemůže, proto ho zakládá jiný účet.
+
+## Actions → General
+
+- *Workflow permissions*: **Read repository contents and packages permissions**.
+- **Allow GitHub Actions to create and approve pull requests** vypnuto.
+
+## Štítky
+
+[labels.json](../github/labels.json) drží štítky stavu pull requestů a issues. Založí je:
+
+```
+jq -c '.[]' github/labels.json | while read -r label; do
+  gh api --method POST repos/vdolek/<repozitář>/labels --input - <<< "$label"
+done
+```
+
+## Tajemství a přístupy
+
+- `DOCKER_HOME_TOKEN` u aplikací: fine-grained token jen pro docker-home, oprávnění
+  *Actions: Read and write*.
+- Účet EvilBrainsBot má do repozitáře zápis.
+- Balíček image je veřejný, když je veřejný repozitář.
