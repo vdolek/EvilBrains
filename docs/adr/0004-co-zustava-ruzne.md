@@ -17,8 +17,8 @@ Různé zůstává:
 - barvy, světlý nebo tmavý režim, písmo a breakpoint;
 - v EvilCase je desktop primární, denně používané obrazovky jsou plnohodnotné i na mobilu;
 - EvilQuiz funguje offline a nemá telemetrii;
-- EvilCase má práci v subagentech, MCP server, historii změn a vlastní analyzátory;
-- strop délky instrukcí, protože závisí na velikosti aplikace.
+- EvilCase má MCP server, historii změn a vlastní analyzátory;
+- export dat uživatele nabízí jen EvilCase; v ostatních aplikacích záměrně není.
 
 Styl ikon je společný: plná dlaždice ve vlastní barvě aplikace a bílý obrázek.
 
@@ -33,4 +33,4 @@ Styl ikon je společný: plná dlaždice ve vlastní barvě aplikace a bílý ob
 
 ## Zdroje
 
-- Rozhodnutí vlastníka z 2026-12-26, mimo repozitář
+- Rozhodnutí vlastníka z 2026-12-26 a 2026-12-27, mimo repozitář
