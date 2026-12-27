@@ -25,7 +25,7 @@
       "groups": ["common"],
       "deviations": {
         ".github/pull_request_template.md": "Popis nese navíc dopad sloučení na NAS a ruční kroky.",
-        ".github/workflows/pr-state.yml": "Soukromý repozitář platí každou spuštěnou úlohu jako celou minutu, proto má vlastní workflow se stejným chováním na pull requestech i issues, které zbytečné běhy vynechá."
+        ".github/workflows/pr-state.yml": "Soukromý repozitář platí každou spuštěnou úlohu jako celou minutu, proto má vlastní workflow, které zbytečné běhy vynechá. Štítky se chovají stejně; změna chování se do něj přepisuje ručně."
       }
     }
   }
