@@ -30,4 +30,3 @@
 - Když se repozitář smí v souboru ze své skupiny lišit, má v `manifest.json` záznam v `deviations`
   s důvodem.
 - `write` nemaže soubory, které základ přestal obsahovat, ani jejich starší umístění.
-- Limit v `.claude/instruction-limits.json` závisí na velikosti aplikace a není společný.

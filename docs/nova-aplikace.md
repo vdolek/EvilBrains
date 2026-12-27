@@ -29,8 +29,7 @@
    </ItemGroup>
    ```
 4. **První ADR.** K čemu aplikace je, technologie a co se odchyluje od zvyklostí. Pravidla vlastní
-   oblasti (data, API, vzhled) mají vlastní soubory v `.claude/rules/`. Limit instrukcí se nastaví
-   podle jejich skutečné délky.
+   oblasti (data, API, vzhled) mají vlastní soubory v `.claude/rules/`.
 5. **Nastavení GitHubu** podle [nastaveni-githubu.md](nastaveni-githubu.md). Kontrola v pravidlech
    větve jde vybrat, až jednou proběhne.
 6. **Větev pro snímky.** Osiřelá větev `docs/images`:

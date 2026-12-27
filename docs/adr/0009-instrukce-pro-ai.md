@@ -15,8 +15,8 @@ Instrukce určují chování každé další práce AI v repozitáři a zabíraj
   a končí; žije v jednom souboru.
 - `CLAUDE.md` a `.claude/**` se mění jen na výslovnou žádost vlastníka. V aplikacích .NET úpravu bez
   příznaku odmítne hook; EvilQuiz drží jen pravidlo.
-- Délku omezuje `.claude/instruction-limits.json` a hlídá CI. Celkový limit se zvedá jen o řádky
-  schválených pravidel.
+- Délku omezuje `.claude/instruction-limits.json` a hlídá CI. Kolik řádků smí mít, říká
+  [ADR-0025](0025-delka-instrukci.md).
 - Nejasnost je otázka vlastníkovi před prací, které se týká.
 
 ## Zvažované alternativy
