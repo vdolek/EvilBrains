@@ -1,7 +1,9 @@
 {
   "sharedPart": {
     "docs/adr/README.md": "## Rejstřík",
-    "docs/sdd/README.md": "## Seznam"
+    "docs/app-icons.md": "## Tato aplikace",
+    "docs/sdd/README.md": "## Seznam",
+    "src/.editorconfig": "# Project-specific"
   },
   "repositories": {
     "EvilBrains": {

@@ -38,6 +38,12 @@ test('a pin is not a difference and a write keeps it', () => {
   assert.equal(keepPins(file.text, '- uses: actions/checkout@v1\n'), file.text, 'a tag is never kept');
 });
 
+test('the version of a .NET tool is not a difference and a write keeps it', () => {
+  const tools = (ef, command) => `"dotnet-ef": {\n  "version": "${ef}",\n  "commands": ["${command}"]\n}\n`;
+  assert.equal(compare({ text: tools('11.0.1', 'a') }, tools('11.0.2', 'a')), 'same');
+  assert.equal(merge({ text: tools('11.0.1', 'b') }, tools('11.0.2', 'a')), tools('11.0.2', 'b'));
+});
+
 test('an action is pinned by a commit or a digest', () => {
   const text = `- uses: a/b@v1\n  uses: "a/c@main"\n- uses: a/d@${OLD} # v1\n- uses: ./.github/workflows/CI.yml\n- { uses: a/e@v1 }\n  "uses": a/f@v1\n`;
   assert.deepEqual(unpinnedActions(text), ['a/b@v1', 'a/c@main', 'a/e@v1', 'a/f@v1']);

@@ -25,8 +25,8 @@ requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 | --- | --- | --- |
 | `common` | psaní, práce s GitHubem, šablony pull requestu a review, štítky, ADR | všechny repozitáře |
 | `repository` | pravidla o instrukcích, limit instrukcí, plánování změn, šablony issues | aplikace a tento repozitář |
-| `app` | společná pravidla kódu, testů a obrazovek, snímky, licence, spuštění nasazení | aplikace |
-| `dotnet` | pravidla C# a logování, zámek a kontrola délky instrukcí, příprava prostředí, šablona SDD | aplikace v .NET |
+| `app` | společná pravidla kódu, testů, frontendu a obrazovek, snímky, ikony, licence, spuštění nasazení | aplikace |
+| `dotnet` | pravidla C#, serveru a logování, styl kódu, nástroje, zámek a kontrola délky instrukcí, příprava prostředí, šablona SDD | aplikace v .NET |
 | `frontend` | příprava prostředí | aplikace bez backendu |
 | `limits-node` | kontrola délky instrukcí bez PowerShellu | aplikace bez backendu a tento repozitář |
 
@@ -41,4 +41,4 @@ node scripts/sync.mjs check EvilQuiz ../EvilQuiz
 ```
 
 Skript vypíše chybějící a odlišné soubory a akce, které nejsou připnuté na commit. Verze připnutých
-akcí neporovnává, protože je v každém repozitáři posouvá Dependabot.
+akcí a nástrojů .NET neporovnává, protože je v každém repozitáři posouvá Dependabot.
