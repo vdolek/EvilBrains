@@ -24,11 +24,11 @@ requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 | Skupina | Obsah | Kdo ji bere |
 | --- | --- | --- |
 | `common` | psaní, práce s GitHubem, šablony pull requestu a review, štítky, ADR | všechny repozitáře |
-| `repository` | pravidla o instrukcích, plánování změn, šablony issues | aplikace a tento repozitář |
+| `repository` | pravidla o instrukcích, limit instrukcí, plánování změn, šablony issues | aplikace a tento repozitář |
 | `app` | společná pravidla kódu, testů a obrazovek, snímky, licence, spuštění nasazení | aplikace |
-| `dotnet` | pravidla C# a logování, zámek a limit instrukcí, příprava prostředí, šablona SDD | aplikace v .NET |
+| `dotnet` | pravidla C# a logování, zámek a kontrola délky instrukcí, příprava prostředí, šablona SDD | aplikace v .NET |
 | `frontend` | příprava prostředí | aplikace bez backendu |
-| `limits-node` | limit instrukcí bez PowerShellu | aplikace bez backendu a tento repozitář |
+| `limits-node` | kontrola délky instrukcí bez PowerShellu | aplikace bez backendu a tento repozitář |
 
 Kód aplikací, jejich vlastní pravidla, tajemství ani údaje o nasazení sem nepatří.
 
