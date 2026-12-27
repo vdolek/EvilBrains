@@ -75,3 +75,4 @@ Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
 | [0027](0027-prohlizec-pro-ai.md) | AI zkouší v prohlížeči přes rozšíření Claude in Chrome | Práce s AI | 2026-12-27 | Platí |
 | [0028](0028-lint-a-format-typescriptu.md) | Vlastní TypeScript kontroluje ESLint a Prettier, i v CI | Testování a kvalita | 2026-12-27 | Platí |
 | [0029](0029-presne-verze-balicku.md) | Balíčky npm mají přesné verze a aplikace stejný Node.js i pnpm | CI, verze a závislosti | 2026-12-27 | Platí |
+| [0030](0030-zakaz-vyhledavacu.md) | Aplikace zakazují indexování všem vyhledávačům | Bezpečnost a přihlášení | 2026-12-27 | Platí |
