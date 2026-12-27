@@ -12,7 +12,7 @@ Aplikace běží jako kontejner z veřejného registru a z běžící aplikace m
 ## Rozhodnutí
 
 - Každý push do `master` publikuje `edge`, vydání `vX.Y.Z` publikuje verzi a `latest`.
-- Jiné sestavení než vydání má verzi `<poslední vydání>-edge.<počet commitů>`, místní `0.0.0`.
+- Jiné sestavení než vydání má verzi `<poslední vydání>-edge.<počet commitů>`, lokální `0.0.0`.
 - `GET /version` vrací verzi, commit, jeho datum a datum sestavení, bez přihlášení. Aplikace verzi
   nenápadně ukazuje a po kliknutí otevře podrobnosti.
 - `edge` se v pondělí sestaví bez cache, aby dostal opravy základních image. Dělá to vlastní

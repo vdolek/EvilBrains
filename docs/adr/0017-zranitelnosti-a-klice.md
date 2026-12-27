@@ -30,7 +30,7 @@ O skenování ani o výměně klíčů rozhodnuto nebylo.
 - CodeQL uvádí podporu .NET do verze 10, v kódu pro .NET 11 proto může chyby přehlédnout. Hlavní
   kontrolou zůstávají analyzátory při sestavení a review.
 - Hledání tajemství a CodeQL jsou v soukromých repozitářích placené, proto tam nejsou.
-- Základní image hlídá Dependabot jen podle značky; opravy jejich balíčků přináší týdenní sestavení
+- Základní image hlídá Dependabot jen podle tagu; opravy jejich balíčků přináší týdenní sestavení
   ([ADR-0012](0012-image-verze-a-vydani.md)).
 
 ## Zdroje

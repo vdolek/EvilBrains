@@ -8,12 +8,12 @@ Aplikace běží jako jeden kontejnerový image publikovaný do `ghcr.io/vdolek/
 Sestavuje se z `Dockerfile` v kořeni repozitáře. <Fáze sestavení, neprivilegovaný uživatel, port
 a kontrola stavu.>
 
-## Značky v registru
+## Tagy v registru
 
 `.github/workflows/Docker.yml` nejdřív spustí `CI.yml`, takže z commitu, který neprojde, se nic
 nepublikuje.
 
-| Spouštěč | Značky |
+| Spouštěč | Tagy |
 | --- | --- |
 | Push do `master` | `edge`, `master-<sha>` |
 | Týdně, v pondělí 03:17 UTC, z `master` bez cache sestavení | `edge` |
@@ -25,7 +25,7 @@ Týdenní sestavení přináší bezpečnostní aktualizace základních image j
 dostane s dalším release.
 
 Release má verzi svého tagu, jiné publikované sestavení `<poslední release>-edge.<počet commitů od
-něj>` a místní sestavení `0.0.0`. `GET /version` vrací verzi, commit, jeho datum a datum sestavení,
+něj>` a lokální sestavení `0.0.0`. `GET /version` vrací verzi, commit, jeho datum a datum sestavení,
 bez přihlášení.
 
 Po publikaci spustí `.github/workflows/docker-home.yml` nasazení: `edge` do stagingu, release do
