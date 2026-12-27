@@ -22,7 +22,8 @@ v produkci 7 až 11 sekund, další 1 až 1,7 sekundy.
 
 - Překlad jen za běhu: platil dřív.
 - Volba `-p:PublishReadyToRun=true` v příkazu: přenese se i na odkazovaný frontend ve WebAssembly a
-  jeho publikace skončí chybou NETSDK1095. Bez takového frontendu funguje, používá ji EvilStock.
+  jeho publikace skončí chybou NETSDK1095. Bez takového frontendu funguje, EvilStock ji používal,
+  než vlastnost přesunul do projektu hostu.
 - `TieredPGO` vypnuté všude: platilo dřív podle EvilStocku, kde profilování zpomalovalo náročné
   požadavky po startu. V EvilCase vypnutí nic měřitelného nezměnilo a zapnuté zrychluje kód
   v dlouhém běhu.

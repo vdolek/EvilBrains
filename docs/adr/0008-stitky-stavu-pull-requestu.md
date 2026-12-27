@@ -22,8 +22,8 @@ Pull request se otevírá rovnou k review, takže z něj není vidět, zda na n�
 - První štítek dává issue AI nebo vlastník. Workflow pak drží jen jeden, po komentáři vlastníka
   přepne `agent-done` na `waiting-for-agent`, při zavření štítek odebere a po znovuotevření nastaví
   `waiting-for-agent`, pokud na něm AI nepracuje. Issue, které štítek nikdy nemělo, se nedotkne.
-- Aplikace mají jednu verzi workflow. docker-home má vlastní se stejným chováním na pull requestech
-  i issues, která kvůli placeným minutám vynechá zbytečné běhy.
+- Aplikace a tento repozitář mají jednu verzi workflow. docker-home má vlastní, která kvůli placeným
+  minutám vynechá zbytečné běhy; štítky se v něm chovají stejně a důvod zapisuje jeho ADR.
 
 ## Zvažované alternativy
 
@@ -38,6 +38,7 @@ Pull request se otevírá rovnou k review, takže z něj není vidět, zda na n�
 - Překročený časový limit hlásí GitHub také jako zrušení. Workflow ho pozná podle textu poznámky
   GitHubu; kdyby se text změnil, `ci-failed` po něm nepřibude.
 - Workflow pozná text od AI podle patičky; text bez ní bere jako vlastníkův.
+- Změnu chování je třeba do workflow docker-home přepsat ručně, kontrola shody ji nenajde.
 - Pull requesty Dependabotu a z forků štítek stavu nemají.
 - `waiting-for-agent` na issue AI nespouští.
 

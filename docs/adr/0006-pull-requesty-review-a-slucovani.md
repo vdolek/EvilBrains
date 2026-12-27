@@ -18,6 +18,8 @@ nasazení.
   přidá vlastní citlivé oblasti. Řada pull requestů ho má jednou, nad celou řadou.
 - Nálezy se opraví předem a komentář zapíše, co review změnilo.
 - AI neslučuje, neschvaluje a neuzavírá konverzace.
+- Výjimka je docker-home: nové image vlastních aplikací a vybrané aktualizace od Renovate tam po
+  úspěšné validaci slučuje vlastní GitHub App.
 - Plnou bránou je CI.
 
 ## Zvažované alternativy

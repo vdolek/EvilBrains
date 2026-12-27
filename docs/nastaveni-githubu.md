@@ -15,8 +15,8 @@ Kontrolní seznam pro každý repozitář. Nastavení mění vlastník.
 *New ruleset → Import a ruleset*:
 
 - [master.json](../github/rulesets/master.json): jen squash, schválení vlastníkem kódu, uzavřené
-  konverzace, úspěšná kontrola `Lint, Build and Test`, větev nejde smazat ani přepsat. Kontrola se
-  jmenuje podle úlohy v `CI.yml`; docker-home má `validate`.
+  konverzace, úspěšná kontrola `Lint, Build and Test`, větev nejde založit, smazat ani přepsat.
+  Kontrola se jmenuje podle úlohy v `CI.yml`; docker-home má `validate`.
 - [docs-images.json](../github/rulesets/docs-images.json): větev se snímky nejde smazat ani přepsat.
   Jen u aplikací.
 
