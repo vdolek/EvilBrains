@@ -70,3 +70,4 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0024](0024-bezpecnostni-hlavicky.md) | Aplikace posílají stejné a co nejpřísnější bezpečnostní hlavičky | Bezpečnost a přihlášení | 2026-12-27 | Platí |
 | [0025](0025-delka-instrukci.md) | Délku instrukcí hlídá volný limit na soubor a otázka při review | Práce s AI | 2026-12-27 | Platí |
 | [0026](0026-enumerace-je-text.md) | S enumerací se vždy pracuje jako s textem | Data | 2026-12-27 | Platí |
+| [0027](0027-prohlizec-pro-ai.md) | AI zkouší v prohlížeči přes rozšíření Claude in Chrome | Práce s AI | 2026-12-27 | Platí |
