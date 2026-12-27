@@ -12,7 +12,9 @@ enumeraci jako typ PostgreSQL a v API ji posílají jménem, takže číslo nikd
 
 ## Rozhodnutí
 
-- V databázi je enumerace typ `enum` PostgreSQL, v API jméno hodnoty. Číslo API odmítne.
+- V databázi je enumerace typ `enum` PostgreSQL, v API jméno hodnoty.
+- API čte enumeraci standardní cestou frameworku: `JsonStringEnumConverter` bez čísel v JSON
+  a výchozí vazbou v adrese. Vlastní převodník ani vazba se nepíše.
 - Číselná hodnota enumerace se neukládá ani neposílá, neindexuje se jí a neodvozuje se z ní klíč.
   Pořadí deklarace smí určit jen to, jak se hodnoty řadí.
 - Výslovná čísla se nevyžadují, pravidlo RCS1161 je vypnuté.
@@ -20,10 +22,14 @@ enumeraci jako typ PostgreSQL a v API ji posílají jménem, takže číslo nikd
 ## Zvažované alternativy
 
 - Výslovná čísla všude: chrání uložená čísla před přeskládáním hodnot. Žádná se neukládají.
+- Vlastní převodník a vazba, které berou jen přesné jméno jedné hodnoty: vlastník je odmítl, jde
+  o běžnou věc, na kterou stačí framework.
 
 ## Důsledky
 
 - Přejmenování hodnoty mění uložená data i API; potřebuje migraci a úpravu klienta.
+- API přijme jméno i s jinou velikostí písmen a seznam jmen oddělených čárkou, který se spojí v jinou
+  hodnotu. V adrese přijme i číslo existující hodnoty.
 
 ## Zdroje
 
