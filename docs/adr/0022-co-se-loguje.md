@@ -18,9 +18,9 @@ EvilCase logoval každé založení, změnu a smazání a databázové dotazy v 
   není vidět operace, její cíl nebo uživatel, například u MCP nebo jednorázového odkazu, nese je
   záznam také.
 - Business kód loguje jen výsledek, který záznam požadavku neukáže. Založení, změnu ani smazání
-  v požadavku neloguje.
+  v požadavku neloguje, přihlášení ano, protože jeho požadavek uživatele ještě nezná.
 - Krok, který stojí za měření, je vlastní úsek trasy s počty v atributech.
-- Úsek databázového dotazu se jmenuje podle operace a tabulek, například `SELECT Files`, úsek
+- Úsek databázového dotazu se jmenuje podle operace a první tabulky, například `SELECT Files`, úsek
   odchozího požadavku podle metody, hostitele a cesty.
 - Log i trasa včetně atributů s URL nesou identifikátory, nikdy obsah, klíč ani
   osobní údaje kromě ID uživatele a adresy klienta.
@@ -33,6 +33,8 @@ EvilCase logoval každé založení, změnu a smazání a databázové dotazy v 
 ## Důsledky
 
 - Z logu je vidět kdo, kdy a co volal, ne co změnil. ID nově založené věci v něm být nemusí.
+- Veřejný kód, například kód měny, je identifikátor a v logu i v trase být smí.
+- Hodnoty parametrů databázového dotazu loguje jen běh při vývoji.
 - Citlivou část URL maskuje aplikace, která ji zná.
 
 ## Zdroje
