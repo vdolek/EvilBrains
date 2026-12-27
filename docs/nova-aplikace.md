@@ -23,7 +23,6 @@
    ```xml
    <PropertyGroup>
      <PublishReadyToRun Condition="'$(RuntimeIdentifier)' != ''">true</PublishReadyToRun>
-     <TieredPGO>false</TieredPGO>
    </PropertyGroup>
    <ItemGroup>
      <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
