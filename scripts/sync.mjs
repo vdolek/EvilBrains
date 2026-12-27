@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(import.meta.dirname, '..');
 const PINNED_ACTION = /(uses:\s*)([\w.-]+\/[\w./-]+)@([0-9a-f]{40}(?:[ \t]+#[^\n]*)?)/g;
+const TOOL_VERSION = /(")([\w.-]+)(":\s*\{\s*"version":\s*")[^"]+(")/g;
 const ANY_ACTION = /(?:^|[\s{,])['"]?uses['"]?\s*:\s*['"]?([^\s'",}]+)/gm;
 
 export function filesUnder(directory) {
@@ -46,9 +47,10 @@ export function splitAt(text, heading) {
   return index < 0 ? { shared: text, own: '' } : { shared: text.slice(0, index), own: text.slice(index) };
 }
 
-// Dependabot moves the pins in every repository on its own, so a pin is never a difference.
+// Dependabot moves the pins and the versions of the .NET tools in every repository on its own, so they are
+// never a difference.
 export function withoutPins(text) {
-  return text.replace(PINNED_ACTION, '$1$2@pin');
+  return text.replace(PINNED_ACTION, '$1$2@pin').replace(TOOL_VERSION, '$1$2$3version$4');
 }
 
 const majorOf = (pin) => Number(/#\s*v(\d+)/.exec(pin)?.[1] ?? 0);
@@ -56,10 +58,13 @@ const majorOf = (pin) => Number(/#\s*v(\d+)/.exec(pin)?.[1] ?? 0);
 // A pin of an older major version is not kept: the shared step may already use what the newer one takes.
 export function keepPins(text, current) {
   const pins = new Map([...current.matchAll(PINNED_ACTION)].map((match) => [match[2], match[3]]));
-  return text.replace(PINNED_ACTION, (_, uses, action, pin) => {
-    const own = pins.get(action);
-    return `${uses}${action}@${own && majorOf(own) >= majorOf(pin) ? own : pin}`;
-  });
+  const tools = new Map([...current.matchAll(TOOL_VERSION)].map((match) => [match[2], match[0]]));
+  return text
+    .replace(PINNED_ACTION, (_, uses, action, pin) => {
+      const own = pins.get(action);
+      return `${uses}${action}@${own && majorOf(own) >= majorOf(pin) ? own : pin}`;
+    })
+    .replace(TOOL_VERSION, (entry, _, tool) => tools.get(tool) ?? entry);
 }
 
 export function unpinnedActions(text) {

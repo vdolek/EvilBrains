@@ -22,9 +22,11 @@
 
 - Soubor z `base/` je v cíli doslova stejný. Pravidlo jen pro jednu aplikaci má vlastní soubor
   jiného jména, například `.claude/rules/data.md`, nebo stojí v jejím `CLAUDE.md`.
-- `docs/adr/README.md` a `docs/sdd/README.md` mají společnou část po rejstřík. Rejstřík je vlastní
-  a `write` ho zachová. Když v souboru chybí nadpis, kterým vlastní část začíná, `write` ho přeskočí
-  a skončí chybou; nadpis se nejdřív srovná ručně.
+- Soubory v `sharedPart` v `manifest.json` mají společnou část po uvedený nadpis, například
+  `docs/adr/README.md` po rejstřík nebo `src/.editorconfig` po `# Project-specific`. Zbytek je vlastní
+  a `write` ho zachová. Když v souboru nadpis chybí, `write` ho přeskočí a skončí chybou; nadpis se
+  nejdřív srovná ručně.
+- Verze připnutých akcí a nástrojů v `dotnet-tools.json` se neporovnávají, posouvá je Dependabot.
 - Přípravu prostředí aplikace v .NET doplňuje `.claude/hooks/session-start.project.sh`.
 - Soubor z `templates/` si aplikace vyplní a dál se neporovnává.
 - Když se repozitář smí v souboru ze své skupiny lišit, má v `manifest.json` záznam v `deviations`

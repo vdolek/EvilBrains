@@ -39,8 +39,8 @@
    git push origin "$commit:refs/heads/docs/images"
    ```
 
-7. **Vzhled.** Ikona a obrazovky se nejdřív nakreslí a schválí. Ikona: dlaždice 512 × 512 s přechodem
-   ve vlastní barvě aplikace, bílý obrázek se zaoblenými konci, menší obrázek v maskovatelné ikoně.
+7. **Vzhled.** Ikona a obrazovky se nejdřív nakreslí a schválí. Ikona
+   se řídí `docs/app-icons.md` ze základu; zdroj, barvy a kresbu aplikace doplní pod *Tato aplikace*.
 8. **Verze.** `GET /version` a okno s údaji o sestavení
    ([ADR-0012](adr/0012-image-verze-a-vydani.md)). Verze `edge` počítá commity od posledního tagu,
    proto první commit dostane tag `v0.0.0` bez vydání:
