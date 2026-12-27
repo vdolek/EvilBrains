@@ -67,3 +67,4 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 | [0020](0020-predkompilovany-image-dotnet.md) | Image .NET aplikace nese předkompilovaný kód | Nasazení a provoz | 2026-12-26 | Platí |
 | [0021](0021-podporovane-prohlizece.md) | Podporují se poslední verze Chrome, Edge a Safari, přístupnost se neřeší | Frontend a UI | 2026-12-26 | Platí |
 | [0022](0022-co-se-loguje.md) | .NET aplikace loguje jeden záznam na požadavek a výsledky, nikdy obsah | Telemetrie | 2026-12-26 | Platí |
+| [0024](0024-bezpecnostni-hlavicky.md) | Aplikace posílají stejné a co nejpřísnější bezpečnostní hlavičky | Bezpečnost a přihlášení | 2026-12-27 | Platí |
