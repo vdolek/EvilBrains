@@ -38,7 +38,7 @@ Původ image ověří `gh attestation verify oci://ghcr.io/vdolek/@@APP@@ --repo
 
 <Každá proměnná prostředí: výchozí hodnota, zda je to tajemství a co mění.>
 
-## Výměna klíčů
+## Výměna klíčů a tokenů
 
 Klíč se mění při podezření na únik nebo při vypršení.
 
@@ -50,6 +50,8 @@ Klíč se mění při podezření na únik nebo při vypršení.
 ## Reverzní proxy
 
 <Co aplikace od proxy čeká a kterým adresám věří. TLS končí na proxy.>
+
+<V aplikaci se serverem dál oddíly „Odchozí spojení“, „Sondy“, „Více instancí“ a „Telemetrie“.>
 
 ## Stack Compose
 
