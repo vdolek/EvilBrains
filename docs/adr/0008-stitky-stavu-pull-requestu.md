@@ -16,6 +16,7 @@ Pull request se otevírá rovnou k review, takže z něj není vidět, zda na n�
   nebo `waiting-for-agent`. Vedle něj stojí `ci-failed`.
 - Štítky mění AI na začátku a na konci práce, ostatní dorovnává `pr-state.yml`: nový pull request,
   dva štítky najednou, záznam review, komentář vlastníka, výsledek CI a zavření.
+- Zrušený běh CI `ci-failed` nepřidá, překročený časový limit ano.
 - Issue, na kterém AI pracuje, nese tentýž štítek, dokud nevznikne pull request; pak ho nese pull
   request. Issue, které skončí bez pull requestu, dostane `agent-done`.
 - První štítek dává issue AI nebo vlastník. Workflow pak drží jen jeden, po komentáři vlastníka
@@ -34,6 +35,8 @@ Pull request se otevírá rovnou k review, takže z něj není vidět, zda na n�
 
 ## Důsledky
 
+- Překročený časový limit hlásí GitHub také jako zrušení. Workflow ho pozná podle textu poznámky
+  GitHubu; kdyby se text změnil, `ci-failed` po něm nepřibude.
 - Workflow pozná text od AI podle patičky; text bez ní bere jako vlastníkův.
 - Pull requesty Dependabotu a z forků štítek stavu nemají.
 - `waiting-for-agent` na issue AI nespouští.
