@@ -56,3 +56,22 @@ done
   *Actions: Read and write*.
 - Účet EvilBrainsBot má do repozitáře zápis.
 - Balíček image je veřejný, když je veřejný repozitář.
+
+## Přenos základu
+
+GitHub App, pod kterou `propagate.yml` zakládá pull requesty ([ADR-0023](adr/0023-prenos-zmen-zakladu.md)).
+Nastaví se jednou, tajemství jen v EvilBrains:
+
+1. *Settings účtu → Developer settings → GitHub Apps → New GitHub App*. Název se ukazuje jako autor
+   pull requestů ve veřejných repozitářích, proto nejmenuje EvilBrains. *Webhook* vypnutý, *Where can
+   this GitHub App be installed* **Only on this account**.
+2. *Repository permissions*: **Contents**, **Pull requests** a **Workflows** na *Read and write*,
+   nic dalšího.
+3. *Install App → Only select repositories*: všechny repozitáře z `manifest.json` kromě EvilBrains.
+   Nová aplikace se sem přidá. App nepatří do *Bypass list* žádného rulesetu.
+4. V EvilBrains *Settings → Environments* prostředí `propagate`, *Selected branches and tags* jen
+   `master`. V App *Generate a private key* a celý obsah souboru `.pem` uložit do prostředí jako
+   secret `SYNC_APP_PRIVATE_KEY`; soubor potom smazat.
+5. V EvilBrains *Settings → Secrets and variables → Actions → Variables* proměnná
+   `SYNC_APP_CLIENT_ID` s *Client ID* App. Tím se přenos zapne.
+6. *Actions → Propagate → Run workflow* ověří nastavení.

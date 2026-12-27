@@ -68,20 +68,20 @@ export function unpinnedActions(text) {
     .filter((action) => !action.startsWith('./') && !/@(sha256:)?[0-9a-f]{40,64}$/.test(action));
 }
 
-const readText = (path) => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
+export const readText = (path) => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 
 // Windows keeps no executable bit, so nothing is compared there.
 const modeDiffers = (path, mode) =>
   process.platform !== 'win32' && (statSync(path).mode & 0o111) !== 0 !== ((mode & 0o111) !== 0);
 
-function writeText(path, text, mode) {
+export function writeText(path, text, mode) {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, text);
   chmodSync(path, mode);
 }
 
 // Every shared file the repository should hold, with its rendered text.
-function sharedFiles(root, manifest, repository) {
+export function sharedFiles(root, manifest, repository) {
   const settings = manifest.repositories[repository];
   const variables = variablesOf(repository, settings);
   return settings.groups.flatMap((group) => {
@@ -112,7 +112,7 @@ export function merge(file, current) {
   return shared + (splitAt(current, file.heading).own || own);
 }
 
-function differences(files, directory) {
+export function differences(files, directory) {
   return files.flatMap((file) => {
     const target = join(directory, file.path);
     const current = existsSync(target) ? readText(target) : null;

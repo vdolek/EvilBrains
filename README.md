@@ -3,8 +3,8 @@
 Společný základ aplikací EvilCase, EvilQuiz a EvilStock a repozitáře docker-home: pravidla pro AI,
 šablony a workflow GitHubu, skripty a pravidla dokumentace. Vychází z něj i každá další aplikace.
 
-Každý repozitář má vlastní kopii. Změna jde nejdřív sem a po schválení ji repozitáře převezmou pull
-requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
+Každý repozitář má vlastní kopii. Změna jde nejdřív sem a po schválení ji workflow přenese pull
+requestem do ostatních ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 
 ## Co tu je
 
@@ -14,6 +14,7 @@ requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 | [templates/](templates/) | předlohy, které si nová aplikace vyplní: `CLAUDE.md`, README, CI, publikace image, Dependabot, nasazení |
 | [manifest.json](manifest.json) | který repozitář bere které skupiny a kde se smí lišit |
 | [scripts/sync.mjs](scripts/sync.mjs) | porovná repozitář se základem, nebo do něj základ zapíše |
+| [scripts/propagate.mjs](scripts/propagate.mjs) | přenese změnu základu do repozitářů pull requestem; spouští ho workflow |
 | [github/](github/) | pravidla větví a štítky pro nastavení GitHubu |
 | [docs/adr/](docs/adr/README.md) | rozhodnutí, která platí pro všechny repozitáře, a jejich důvody |
 | [docs/nastaveni-githubu.md](docs/nastaveni-githubu.md) | kontrolní seznam nastavení repozitáře |

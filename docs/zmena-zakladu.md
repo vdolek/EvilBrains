@@ -8,15 +8,24 @@
 
    Významné rozhodnutí nese ADR ve stejném pull requestu.
 2. Vlastník pull request schválí a sloučí.
-3. V každém repozitáři, kterého se změna týká, vznikne pull request s novou kopií:
+3. Workflow [propagate.yml](../.github/workflows/propagate.yml) založí v každém repozitáři, kterého
+   se změna týká, pull request s novou kopií. Sloučí ho vlastník.
+4. Co workflow nepřenese, udělá pull request v daném repozitáři: vlastní ADR ke změněnému rozhodnutí,
+   smazání souboru, změnu souboru, ve kterém má repozitář povolenou odchylku, a zkrácení
+   instrukcí, když delší pravidlo překročí limit repozitáře. Limit workflow zvedne jen o nový soubor
+   pravidel. Popis ani commit
+   nezmiňují tento repozitář ani jinou aplikaci.
 
-   ```
-   node scripts/sync.mjs write <repozitář> <adresář s jeho klonem>
-   ```
+## Vlastní změna v kopii
 
-   Popis ani commit nezmiňují tento repozitář ani jinou aplikaci. Změněné rozhodnutí má v aplikaci
-   vlastní ADR.
-4. `check` potom nehlásí žádný rozdíl.
+Kopii, která neodpovídá žádné verzi základu, workflow nepřepíše a zapíše ji do issue *Shared files
+differ from the base*. Změna se buď převezme do `base/`, nebo se v repozitáři zruší, nebo se povolí v
+`manifest.json`. Issue se zavře samo při dalším běhu.
+
+Pull request zavřený bez sloučení založí další běh znovu; trvalý rozdíl patří do `deviations`.
+
+Workflow se spouští i každé pondělí a ručně v *Actions → Propagate → Run workflow*. Ručně kopii zapíše
+i `node scripts/sync.mjs write <repozitář> <adresář s jeho klonem>`.
 
 ## Co je kopie a co ne
 

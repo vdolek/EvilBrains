@@ -1,0 +1,69 @@
+name: Propagate
+
+# Opens a pull request with the shared files in every repository that differs from the base: after a
+# change of the base, every Monday and by hand. Skipped until SYNC_APP_CLIENT_ID is set.
+on:
+  push:
+    branches: [master]
+    paths:
+      - base/**
+      - manifest.json
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: propagate
+
+jobs:
+  propagate:
+    name: Propagate the base
+    if: github.ref == 'refs/heads/master' && vars.SYNC_APP_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the private key and admits only master
+    environment: propagate
+    permissions:
+      contents: read
+      # The Czech title of the change
+      pull-requests: read
+      # The list of the files to decide by hand
+      issues: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A re-run of an older run takes the current base too
+          ref: master
+          # The history tells an outdated copy from a changed one
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      # Reaches the repositories the App is installed in
+      - name: Create the token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
+
+      - name: Open or update the pull requests
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          BASE_TOKEN: ${{ github.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          gh auth setup-git
+          node scripts/propagate.mjs

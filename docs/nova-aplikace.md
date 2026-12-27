@@ -53,4 +53,5 @@
 
 9. **Nasazení.** Produkci a staging založí docker-home podle svých pravidel; aplikace dostane tajemství
    `DOCKER_HOME_TOKEN`.
-10. **Kontrola.** `node scripts/sync.mjs check <Aplikace> <adresář s klonem>` nehlásí žádný rozdíl.
+10. **Kontrola.** `node scripts/sync.mjs check <Aplikace> <adresář s klonem>` nehlásí žádný rozdíl. Repozitář se
+    přidá do instalace GitHub App pro [přenos základu](nastaveni-githubu.md#přenos-základu).

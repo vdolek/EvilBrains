@@ -14,7 +14,8 @@ jiná se zlepšila jen v novější aplikaci. Totéž pravidlo mělo tři zněn�
 
 - Co má být ve všech repozitářích stejné, má vzor v tomto soukromém repozitáři.
 - Repozitář aplikace drží vlastní kopii a funguje bez něj.
-- Změna jde nejdřív do vzoru. Po schválení ji každý repozitář převezme vlastním pull requestem.
+- Změna jde nejdřív do vzoru. Po schválení ji každý repozitář převezme vlastním pull requestem
+  ([ADR-0023](0023-prenos-zmen-zakladu.md)).
 - Co má aplikace navíc jen pro sebe, zůstává v ní.
 - docker-home bere jen pravidla psaní, práci s pull requesty, ADR a štítky.
 - Shodu ověřuje `scripts/sync.mjs`; povolené odchylky drží `manifest.json`.
@@ -28,7 +29,7 @@ jiná se zlepšila jen v novější aplikaci. Totéž pravidlo mělo tři zněn�
 ## Důsledky
 
 - Jedna společná změna je pull request v každém repozitáři.
-- Kopie se mohou mezi převzetími rozejít; najde to jen spuštěná kontrola.
+- Kopie se mohou mezi převzetími rozejít; najde to týdenní běh `propagate.yml`.
 
 ## Zdroje
 
