@@ -14,6 +14,7 @@ Aplikace sdílejí původ i pravidla a repozitáře aplikací jsou veřejné.
 - V repozitáři aplikace není zmínka o jiné aplikaci ani o tomto repozitáři: v kódu, dokumentaci,
   commitu ani pull requestu, ani nepřímo.
 - Jméno docker-home v nich smí být, protože ho nese workflow nasazení.
+- Pravidlo mají aplikace ve sdíleném `project.md`, docker-home ve svém `CLAUDE.md`.
 - Původ a srovnání aplikací se vedou jen tady.
 
 ## Zvažované alternativy
@@ -28,5 +29,6 @@ Aplikace sdílejí původ i pravidla a repozitáře aplikací jsou veřejné.
 
 ## Zdroje
 
+- [project.md](../../base/app/.claude/rules/project.md)
 - [scripts/sync.mjs](../../scripts/sync.mjs)
 - Rozhodnutí vlastníka z 2026-12-26, mimo repozitář

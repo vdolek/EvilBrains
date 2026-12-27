@@ -22,7 +22,7 @@ rozbíjely.
 
 ## Zvažované alternativy
 
-- Akce připnuté na značku verze: platilo v EvilQuizu. Odvozeno: značku může její autor přesunout.
+- Akce připnuté na tag verze: platilo v EvilQuizu. Odvozeno: tag může její autor přesunout.
 - Pull request za každou aktualizaci: měnily stejný zámkový soubor a rozbíjely se navzájem.
 - Automatické sloučení po zelené CI: odloženo 2026-12-14.
 - Rozhodnutí vlastníka o každé závislosti: platilo dřív.
