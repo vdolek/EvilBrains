@@ -20,7 +20,7 @@ Aplikace běží jako kontejner z veřejného registru a z běžící aplikace m
 - Sestavení z jedné větve čekají ve frontě, takže se žádné neztratí a starší commit nepřepíše
   novější `edge`.
 - Vydání nečte sdílenou cache, do které může zapsat kterékoli workflow repozitáře.
-- Image má prohlášení o původu uložené na GitHubu.
+- Image má attestation, potvrzení o původu uložené na GitHubu. Česky se nepřekládá.
 
 ## Zvažované alternativy
 
