@@ -26,6 +26,9 @@ documentation rules. Every repository holds its own copy; a change is made here 
 - `@@NAME@@`, `@@APP@@` (lower case), `@@ENV@@` (upper case) and the variables of `manifest.json`
   are filled in on writing.
 - Other repositories are read-only from here; their projects take the change over.
+- Once a change that concerns more repositories is merged in all of them, send the Claude project of
+  each a message to save to its memory: what changed in its repository, nothing about the others and
+  no further work.
 
 ## Commands
 
