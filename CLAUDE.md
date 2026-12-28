@@ -10,7 +10,8 @@ documentation rules. Every repository holds its own copy; a change is made here 
 - `manifest.json` which repository takes which groups, its variables and its permitted deviations.
 - `scripts/sync.mjs` compares a repository with the base and writes the base into it.
 - `github/` rulesets and labels as GitHub takes them.
-- `docs/adr/` the decisions that hold for all repositories, in Czech.
+- `docs/adr/` the decisions about this repository, in Czech.
+- `docs/adr/shared/` the originals of the ADRs shared by more repositories, in Czech.
 - `docs/` the GitHub settings, the procedure for a change and for a new application, in Czech.
 
 ## Rules
