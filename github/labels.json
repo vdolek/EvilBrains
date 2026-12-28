@@ -2,5 +2,12 @@
   { "name": "agent-in-progress", "color": "FBCA04", "description": "An agent is working on it / Pracuje na něm agent" },
   { "name": "agent-done", "color": "0E8A16", "description": "Waiting for the owner's review and merge / Čeká na review a sloučení vlastníkem" },
   { "name": "waiting-for-agent", "color": "1D76DB", "description": "Waiting for an agent to take it over / Čeká, až ho převezme agent" },
-  { "name": "ci-failed", "color": "D93F0B", "description": "CI failed / CI neprošlo" }
+  { "name": "ci-failed", "color": "D93F0B", "description": "CI failed / CI neprošlo" },
+  { "name": "bug", "color": "d73a4a", "description": "Something isn't working" },
+  { "name": "enhancement", "color": "a2eeef", "description": "New feature or request" },
+  { "name": "duplicate", "color": "cfd3d7", "description": "This issue or pull request already exists" },
+  { "name": "invalid", "color": "e4e669", "description": "This doesn't seem right" },
+  { "name": "wontfix", "color": "ffffff", "description": "This will not be worked on" },
+  { "name": "postponed", "color": "596999", "description": "Work put off for later / Odložená práce" },
+  { "name": "dependencies", "color": "0366d6", "description": "Pull requests that update a dependency file" }
 ]

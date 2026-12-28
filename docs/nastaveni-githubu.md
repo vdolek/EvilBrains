@@ -42,7 +42,9 @@ Navíc veřejné repozitáře:
 
 ## Štítky
 
-[labels.json](../github/labels.json) drží štítky stavu pull requestů a issues. Založí je:
+[labels.json](../github/labels.json) drží všechny štítky repozitáře. docker-home má místo
+`dependencies` štítky `renovate` a `automerge`, které používá Renovate. V novém repozitáři se nejdřív
+smažou výchozí štítky GitHubu, pak se založí tyto:
 
 ```
 jq -c '.[]' github/labels.json | while read -r label; do
