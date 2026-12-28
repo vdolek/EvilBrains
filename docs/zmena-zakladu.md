@@ -14,8 +14,8 @@
    node scripts/sync.mjs write <repozitář> <adresář s jeho klonem>
    ```
 
-   Popis ani commit nezmiňují tento repozitář ani jinou aplikaci. Změněné rozhodnutí má v aplikaci
-   vlastní ADR.
+   Popis ani commit nezmiňují tento repozitář ani jinou aplikaci. Změněné společné rozhodnutí se píše
+   tady v `docs/adr/shared/` a repozitáře dostanou kopii.
 4. `check` potom nehlásí žádný rozdíl.
 
 ## Co je kopie a co ne

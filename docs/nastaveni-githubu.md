@@ -29,7 +29,7 @@ Vlastní pull request vlastník schválit nemůže, proto ho zakládá jiný ú�
 
 ## Advanced Security
 
-Podle [ADR-0017](adr/0017-zranitelnosti-a-klice.md). Všechny repozitáře:
+Podle [SHR-0013](adr/shared/SHR-0013-zranitelnosti-a-klice.md). Všechny repozitáře:
 
 - **Dependabot alerts**, **Malware alerts**, **Dependabot security updates** a **Grouped security
   updates** zapnuté; docker-home jen upozornění.
@@ -52,7 +52,7 @@ done
 
 ## Tajemství a přístupy
 
-- `DOCKER_HOME_TOKEN` u aplikací: fine-grained token jen pro docker-home, oprávnění
+- `DOCKER_HOME_TOKEN` u aplikací v prostředí `docker-home`, které smí použít jen `master`: fine-grained token jen pro docker-home, oprávnění
   *Actions: Read and write*.
 - Účet EvilBrainsBot má do repozitáře zápis.
 - Balíček image je veřejný, když je veřejný repozitář.

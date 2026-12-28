@@ -29,7 +29,8 @@ něj>` a lokální sestavení `0.0.0`. `GET /version` vrací verzi, commit, jeho
 bez přihlášení.
 
 Po publikaci spustí `.github/workflows/docker-home.yml` nasazení: `edge` do stagingu, release do
-produkce. Potřebuje tajemství `DOCKER_HOME_TOKEN`; bez něj workflow selže a image zůstane
+produkce. Potřebuje tajemství `DOCKER_HOME_TOKEN`
+v prostředí `docker-home`, které smí použít jen `master`; bez něj workflow selže a image zůstane
 nenasazený.
 
 Původ image ověří `gh attestation verify oci://ghcr.io/vdolek/@@APP@@ --repo vdolek/@@NAME@@`.
@@ -44,7 +45,7 @@ Klíč se mění při podezření na únik nebo při vypršení.
 
 | Klíč | Postup | Co se výměnou rozbije |
 | --- | --- | --- |
-| `DOCKER_HOME_TOKEN` | Nový fine-grained token do tajemství repozitáře, starý zrušit | Bez platného tokenu se nic nenasadí |
+| `DOCKER_HOME_TOKEN` | Nový fine-grained token do tajemství prostředí `docker-home`, starý zrušit | Bez platného tokenu se nic nenasadí |
 | <proměnná> | <postup> | <dopad> |
 
 ## Reverzní proxy

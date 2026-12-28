@@ -15,7 +15,8 @@ requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 | [manifest.json](manifest.json) | který repozitář bere které skupiny a kde se smí lišit |
 | [scripts/sync.mjs](scripts/sync.mjs) | porovná repozitář se základem, nebo do něj základ zapíše |
 | [github/](github/) | pravidla větví a štítky pro nastavení GitHubu |
-| [docs/adr/](docs/adr/README.md) | rozhodnutí, která platí pro všechny repozitáře, a jejich důvody |
+| [docs/adr/](docs/adr/README.md) | rozhodnutí o tomto repozitáři a jejich důvody |
+| [docs/adr/shared/](docs/adr/shared/README.md) | originály společných ADR |
 | [docs/nastaveni-githubu.md](docs/nastaveni-githubu.md) | kontrolní seznam nastavení repozitáře |
 | [docs/nova-aplikace.md](docs/nova-aplikace.md) | založení nové aplikace krok za krokem |
 
