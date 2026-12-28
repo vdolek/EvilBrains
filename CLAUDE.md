@@ -20,12 +20,15 @@ documentation rules. Every repository holds its own copy; a change is made here 
   They change when the owner asks for a change of the shared base.
 - `.claude/rules/`, `.github/` and the head of `docs/adr/` here are copies of `base/`: change `base/`,
   then run `write`.
-- A file under `base/` or `templates/` names no application and not this repository.
+- A file under `base/` or `templates/` names no application, and EvilBrains only as the parent
+  project.
 - A shared file holds only what is true in every repository that takes it. What holds in one
   repository goes into a file of another name there.
 - `@@NAME@@`, `@@APP@@` (lower case), `@@ENV@@` (upper case) and the variables of `manifest.json`
   are filled in on writing.
 - Other repositories are read-only from here; their projects take the change over.
+- A general change proposed by a subordinate project is settled with the owner first, then follows
+  `docs/zmena-zakladu.md`.
 - Once a change that concerns more repositories is merged in all of them, send the Claude project of
   each a message to save to its memory: what changed in its repository, nothing about the others and
   no further work.

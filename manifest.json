@@ -11,22 +11,22 @@
     },
     "EvilCase": {
       "requiredCheck": "Lint, Build and Test",
-      "groups": ["common", "repository", "app", "dotnet"],
+      "groups": ["common", "repository", "app", "subproject", "dotnet"],
       "variables": { "COPYRIGHT_YEARS": "2025-2026" }
     },
     "EvilQuiz": {
       "requiredCheck": "Lint, Build and Test",
-      "groups": ["common", "repository", "app", "frontend", "limits-node"],
+      "groups": ["common", "repository", "app", "subproject", "frontend", "limits-node"],
       "variables": { "COPYRIGHT_YEARS": "2025-2026" }
     },
     "EvilStock": {
       "requiredCheck": "Lint, Build and Test",
-      "groups": ["common", "repository", "app", "dotnet"],
+      "groups": ["common", "repository", "app", "subproject", "dotnet"],
       "variables": { "COPYRIGHT_YEARS": "2026" }
     },
     "docker-home": {
       "requiredCheck": "validate",
-      "groups": ["common"],
+      "groups": ["common", "subproject"],
       "deviations": {
         ".github/pull_request_template.md": "Popis nese navíc dopad sloučení na NAS a ruční kroky.",
         ".github/workflows/pr-state.yml": "Soukromý repozitář platí každou spuštěnou úlohu jako celou minutu, proto má vlastní workflow, které zbytečné běhy vynechá. Štítky se chovají stejně; změna chování se do něj přepisuje ručně."

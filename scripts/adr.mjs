@@ -212,9 +212,12 @@ export function writeShared(repository, files) {
   return changes;
 }
 
+// EvilBrains may be named as the parent project, its private repository may not.
 export function applicationsOf(root) {
   const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
-  return Object.keys(manifest.repositories).filter((name) => name !== 'docker-home');
+  return Object.keys(manifest.repositories)
+    .filter((name) => name !== 'docker-home')
+    .map((name) => (name === 'EvilBrains' ? 'vdolek/EvilBrains' : name));
 }
 
 export function main([command, repository], root = ROOT) {
