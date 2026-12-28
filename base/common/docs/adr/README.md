@@ -28,18 +28,20 @@ vybíralo. Co už říká jiný dokument nebo pravidlo, neopisuje a odkazuje na 
 
 ## Oblasti
 
-- Produkt a rozsah
-- Architektura
-- Data
-- API a integrace
-- Frontend a UI
-- Bezpečnost a přihlášení
-- Testování a kvalita
-- CI, verze a závislosti
-- Nasazení a provoz
-- Telemetrie
-- Práce s AI
-- Dokumentace a pravidla repozitáře
+Oblast určuje téma rozhodnutí, ne místo, kde se projeví:
+
+- Produkt a rozsah: k čemu aplikace je a co nedělá
+- Architektura: vrstvy, procesy, stack
+- Data: schéma, úložiště, enumerace, export
+- API a integrace: smlouva API, vnější zdroje
+- Frontend a UI: vzhled, ovládání, podporované prohlížeče, hlášení chyb
+- Bezpečnost a přihlášení: přihlášení, hlavičky, vyhledávače, tajemství, výměna klíčů, zranitelnosti
+- Testování a kvalita: rozsah testů, styl kódu, lint
+- CI, verze a závislosti: brána CI, oprávnění workflow, číslování a publikace image, balíčky
+- Nasazení a provoz: image, proxy, prostředí, dohled
+- Telemetrie: logy a trasy
+- Práce s AI: pull requesty, review, štítky, plán, kresba, snímky, instrukce
+- Dokumentace a pravidla repozitáře: ADR, jazyk, veřejnost repozitáře
 
 ## Rejstřík
 
