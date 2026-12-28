@@ -21,7 +21,7 @@ const BASE = 'master';
 const ACTIONS_APP_ID = 15368;
 const TITLE = 'docs: update the shared ADRs';
 const WAIT_MS = 30 * 60_000;
-const POLL_MS = 30_000;
+const POLL_MS = 10_000;
 
 export const blobSha = (content) => createHash('sha1').update(`blob ${content.length}\0`).update(content).digest('hex');
 
