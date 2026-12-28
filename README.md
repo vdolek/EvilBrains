@@ -24,7 +24,7 @@ requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 
 | Skupina | Obsah | Kdo ji bere |
 | --- | --- | --- |
-| `common` | psaní, práce s GitHubem, šablony pull requestu a review, štítky, ADR | všechny repozitáře |
+| `common` | psaní, práce s GitHubem, šablony pull requestu a review, štítky, ADR, notifikace | všechny repozitáře |
 | `repository` | pravidla o instrukcích, limit instrukcí, plánování změn, šablony issues | aplikace a tento repozitář |
 | `app` | společná pravidla kódu, testů, frontendu a obrazovek, snímky, ikony, licence, spuštění nasazení | aplikace |
 | `dotnet` | pravidla C#, serveru a logování, styl kódu, nástroje, zámek a kontrola délky instrukcí, příprava prostředí, šablona SDD | aplikace v .NET |
