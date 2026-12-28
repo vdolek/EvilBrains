@@ -42,12 +42,13 @@ Navíc veřejné repozitáře:
 
 ## Štítky
 
-[labels.json](../github/labels.json) drží štítky stavu pull requestů a issues. Založí je:
+[labels.json](../github/labels.json) drží společnou sadu štítků. Založí je, existující upraví:
 
 ```
-jq -c '.[]' github/labels.json | while read -r label; do
-  gh api --method POST repos/vdolek/<repozitář>/labels --input - <<< "$label"
-done
+jq -r '.[] | [.name, .color, .description] | @tsv' github/labels.json |
+  while IFS=$'\t' read -r name color description; do
+    gh label create "$name" --repo vdolek/<repozitář> --color "$color" --description "$description" --force
+  done
 ```
 
 ## Tajemství a přístupy
