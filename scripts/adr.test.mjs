@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFil
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { differences, lint, lintIndex, load, main, parseTags, renderIndex, sharedFor, writeShared } from './adr.mjs';
+import { applicationsOf, differences, lint, lintIndex, load, main, parseTags, renderIndex, sharedFor, writeShared } from './adr.mjs';
 
 // Numbers are built here: written out, the reference check of this repository would look for them.
 const id = (prefix, number) => `${prefix}-${String(number).padStart(4, '0')}`;
@@ -30,7 +30,7 @@ const source = () => directory({
   [file(2)]: adr(2, { tags: 'dotnet web-ui' }),
   [`superseded/${file(3)}`]: adr(3, { tags: 'web-ui', state: `Nahrazeno ${shr(1)}` }),
 });
-const lintOf = (files) => lint(directory(files), ['EvilQuiz', 'EvilBrains']).join('\n');
+const lintOf = (files) => lint(directory(files), ['EvilQuiz', 'vdolek/EvilBrains']).join('\n');
 
 test('a repository takes the ADRs of its tags, byte for byte, with their index', () => {
   const adrs = load(source());
@@ -102,11 +102,18 @@ test('lint reports each broken rule', () => {
   assert.match(lintOf({ [file(1)]: adr(1, { tags: 'web' }) }), /unknown tag web/);
   assert.match(lintOf({ [file(1)]: adr(1), [`${shr(1)}-b.md`]: adr(1) }), /is also/);
   assert.match(lintOf({ [file(1)]: adr(1, { text: 'V evilquiz.' }) }), /names evilquiz/);
+  assert.match(lintOf({ [file(1)]: adr(1, { text: 'V vdolek/EvilBrains.' }) }), /names vdolek/);
   assert.match(lintOf({ [file(1)]: adr(1, { text: id('EQ', 1) }) }), /not a shared ADR/);
   assert.match(lintOf({ [file(1)]: adr(1, { state: 'Zrušeno' }) }), /not in superseded/);
   assert.match(lintOf({ [`superseded/${file(1)}`]: adr(1) }), /not Nahrazeno/);
   assert.match(lintOf({ [file(1)]: adr(1, { text: '[x](../0000-sablona.md)' }) }), /links/);
   assert.match(lintOf({ [file(1)]: adr(1, { text: shr(7) }) }), /does not exist/);
+});
+
+test('a shared ADR may name EvilBrains and docker-home, no application', () => {
+  const root = directory({ 'manifest.json': '{"repositories":{"EvilBrains":{},"EvilQuiz":{},"docker-home":{}}}' });
+  assert.deepEqual(applicationsOf(root), ['vdolek/EvilBrains', 'EvilQuiz']);
+  assert.equal(lintOf({ [file(1)]: adr(1, { text: 'EvilBrains a docker-home.' }) }), '');
 });
 
 test('an ADR refers only to one that every repository with it takes', () => {

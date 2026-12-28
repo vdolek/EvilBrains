@@ -1,5 +1,8 @@
 # Změna společného základu
 
+Návrh obecné změny z podřízeného projektu se nejdřív probere s vlastníkem
+([SHR-0039](adr/shared/SHR-0039-obecne-zmeny-pres-evilbrains.md)).
+
 1. Změna se udělá v `base/` nebo `templates/` a s ní `write` do tohoto repozitáře:
 
    ```
@@ -14,8 +17,8 @@
    node scripts/sync.mjs write <repozitář> <adresář s jeho klonem>
    ```
 
-   Popis ani commit nezmiňují tento repozitář ani jinou aplikaci. Změněné společné rozhodnutí se píše
-   tady v `docs/adr/shared/` a repozitáře dostanou kopii.
+   Popis ani commit nezmiňují jinou aplikaci a EvilBrains jen jako nadřazený projekt. Změněné společné
+   rozhodnutí se píše tady v `docs/adr/shared/` a repozitáře dostanou kopii.
 4. `check` potom nehlásí žádný rozdíl.
 
 Společná ADR z `docs/adr/shared/` se kopírují sama, viz

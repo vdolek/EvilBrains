@@ -27,6 +27,7 @@ requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 | `common` | psaní, práce s GitHubem, šablony pull requestu a review, štítky, ADR, notifikace | všechny repozitáře |
 | `repository` | pravidla o instrukcích, limit instrukcí, plánování změn, šablony issues | aplikace a tento repozitář |
 | `app` | společná pravidla kódu, testů, frontendu a obrazovek, snímky, ikony, licence, spuštění nasazení | aplikace |
+| `subproject` | předávání obecných změn do EvilBrains | podřízené projekty |
 | `dotnet` | pravidla C#, serveru a logování, styl kódu, nástroje, zámek a kontrola délky instrukcí, příprava prostředí, šablona SDD | aplikace v .NET |
 | `frontend` | příprava prostředí | aplikace bez backendu |
 | `limits-node` | kontrola délky instrukcí bez PowerShellu | aplikace bez backendu a tento repozitář |

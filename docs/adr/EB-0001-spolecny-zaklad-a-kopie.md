@@ -16,7 +16,7 @@ jiná se zlepšila jen v novější aplikaci. Totéž pravidlo mělo tři zněn�
 - Repozitář aplikace drží vlastní kopii a funguje bez něj.
 - Změna jde nejdřív do vzoru. Po schválení ji repozitář převezme pull requestem.
 - Co má aplikace navíc jen pro sebe, zůstává v ní.
-- docker-home bere jen pravidla psaní, práci s pull requesty, ADR a štítky.
+- docker-home bere jen pravidla psaní, práci s pull requesty, ADR, štítky a předávání obecných změn.
 - Shodu souborů z `base/` ověřuje `scripts/sync.mjs`; povolené odchylky drží `manifest.json`.
 
 ## Zvažované alternativy
