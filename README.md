@@ -15,7 +15,8 @@ requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 | [manifest.json](manifest.json) | který repozitář bere které skupiny a kde se smí lišit |
 | [scripts/sync.mjs](scripts/sync.mjs) | porovná repozitář se základem, nebo do něj základ zapíše |
 | [github/](github/) | pravidla větví a štítky pro nastavení GitHubu |
-| [docs/adr/](docs/adr/README.md) | rozhodnutí, která platí pro všechny repozitáře, a jejich důvody |
+| [docs/adr/](docs/adr/README.md) | rozhodnutí o tomto repozitáři a jejich důvody |
+| [docs/adr/shared/](docs/adr/shared/README.md) | originály společných ADR |
 | [docs/nastaveni-githubu.md](docs/nastaveni-githubu.md) | kontrolní seznam nastavení repozitáře |
 | [docs/nova-aplikace.md](docs/nova-aplikace.md) | založení nové aplikace krok za krokem |
 
@@ -23,7 +24,7 @@ requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 
 | Skupina | Obsah | Kdo ji bere |
 | --- | --- | --- |
-| `common` | psaní, práce s GitHubem, šablony pull requestu a review, štítky, ADR | všechny repozitáře |
+| `common` | psaní, práce s GitHubem, šablony pull requestu a review, štítky, ADR, notifikace | všechny repozitáře |
 | `repository` | pravidla o instrukcích, limit instrukcí, plánování změn, šablony issues | aplikace a tento repozitář |
 | `app` | společná pravidla kódu, testů, frontendu a obrazovek, snímky, ikony, licence, spuštění nasazení | aplikace |
 | `dotnet` | pravidla C#, serveru a logování, styl kódu, nástroje, zámek a kontrola délky instrukcí, příprava prostředí, šablona SDD | aplikace v .NET |
