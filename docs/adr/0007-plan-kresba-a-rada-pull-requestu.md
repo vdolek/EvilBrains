@@ -16,7 +16,8 @@ pull requestu.
 - Plán a implementaci dělají různé modely.
 - Nová nebo změněná obrazovka se nejdřív nakreslí na plátně mimo repozitář, v desktopové i mobilní
   velikosti, a staví se po schválení.
-- Práce nad jedno téma je řada pull requestů, každý nad větví předchozího.
+- Práce nad jedno téma, nebo větší, než jde naráz zkontrolovat, končí vždy řadou pull requestů: každý
+  stojí nad větví předchozího a vlastník je dostane společně v pořadí slučování.
 - Oprava z review se složí do commitu, který opravuje, a větve nad ní se přeskládají. Vlastní commit
   má jen oprava, která stojí sama.
 
@@ -24,6 +25,7 @@ pull requestu.
 
 - Opravné commity navrch a slučování do větví výš: platilo v EvilStocku. Opravný commit zakrývá, co
   změna je, a dostal by se do zprávy v `master`.
+- Jeden velký pull request. Odvozeno: nejde přečíst po částech ani sloučit jen hotový díl.
 - Kresba až v kódu. Odvozeno: změnit kresbu je levnější než hotovou obrazovku.
 
 ## Důsledky
@@ -37,4 +39,4 @@ pull requestu.
 - [workflow.md](../../base/repository/.claude/rules/workflow.md),
   [screens.md](../../base/app/.claude/rules/screens.md),
   [github.md](../../base/common/.claude/rules/github.md)
-- Rozhodnutí vlastníka z 2026-12-26, mimo repozitář
+- Rozhodnutí vlastníka z 2026-12-26 a 2026-12-27, mimo repozitář
