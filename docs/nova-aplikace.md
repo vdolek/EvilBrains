@@ -4,8 +4,8 @@
    EvilBrainsBot. Veřejný je, jen když v něm nebude nic tajného
    ([SHR-0010](adr/shared/SHR-0010-verejne-repozitare-bez-licence.md)).
 2. **Záznam v [manifest.json](../manifest.json).** Skupiny `common`, `repository`, `app` a podle
-   technologie `dotnet`, nebo `frontend` a `limits-node`; `COPYRIGHT_YEARS` pro licenci. Jde pull
-   requestem sem.
+   technologie `dotnet`, nebo `frontend` a `limits-node`; `COPYRIGHT_YEARS` pro licenci. Zkratka
+   repozitáře pro jeho ADR se doplní mezi vlastní ADR ve [scripts/adr.mjs](../scripts/adr.mjs). Jde pull requestem sem.
 3. **Základ a předlohy.** V klonu nového repozitáře:
 
    ```
@@ -40,8 +40,17 @@
    | `web-api` | aplikace s vlastním API |
    | `react`, `angular`, `blazor` | frontend v daném frameworku |
 
+   `all` je povinný. `react`, `angular` a `blazor` vyžadují i `web-ui`, `dotnet` a `web-api` i
+   `deployed-app`.
+
    ```json
    ["all", "deployed-app", "typescript", "web-ui", "react"]
+   ```
+
+   Potom se v klonu tohoto repozitáře zapíše `docs/adr/shared/`; `init` ho nezapisuje:
+
+   ```
+   node scripts/adr.mjs write <adresář s klonem>
    ```
 
 5. **Frontend.** U aplikace v Reactu se projde, jestli
@@ -55,6 +64,10 @@
 7. **Nastavení GitHubu** podle [nastaveni-githubu.md](nastaveni-githubu.md). Kontrola v pravidlech
    větve jde vybrat, až jednou proběhne. Prostředí `docker-home` omezené na větev
    `master` musí existovat před prvním sloučením, jinak ho GitHub založí bez omezení.
+   GitHub App pro synchronizaci se do repozitáře nainstaluje a
+   dostane bypass podle [synchronizace-adr.md](synchronizace-adr.md). Teprve potom se do záznamu v
+   [manifest.json](../manifest.json) doplní `requiredCheck` se jménem povinné kontroly, pull requestem
+   sem: jeden cíl bez App shodí token pro všechny.
 8. **Větev pro snímky.** Osiřelá větev `docs/images`:
 
    ```
@@ -77,4 +90,5 @@
    `DOCKER_HOME_TOKEN` v prostředí `docker-home`, po ověření, že je
    omezené na `master`
    ([SHR-0027](adr/shared/SHR-0027-token-nasazeni-v-prostredi.md)).
-12. **Kontrola.** `node scripts/sync.mjs check <Aplikace> <adresář s klonem>` nehlásí žádný rozdíl.
+12. **Kontrola.** `node scripts/sync.mjs check <Aplikace> <adresář s klonem>` a
+    `node scripts/adr.mjs check <adresář s klonem>` nehlásí žádný rozdíl.

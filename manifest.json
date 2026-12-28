@@ -10,18 +10,22 @@
       "groups": ["common", "repository", "limits-node"]
     },
     "EvilCase": {
+      "requiredCheck": "Lint, Build and Test",
       "groups": ["common", "repository", "app", "dotnet"],
       "variables": { "COPYRIGHT_YEARS": "2025-2026" }
     },
     "EvilQuiz": {
+      "requiredCheck": "Lint, Build and Test",
       "groups": ["common", "repository", "app", "frontend", "limits-node"],
       "variables": { "COPYRIGHT_YEARS": "2025-2026" }
     },
     "EvilStock": {
+      "requiredCheck": "Lint, Build and Test",
       "groups": ["common", "repository", "app", "dotnet"],
       "variables": { "COPYRIGHT_YEARS": "2026" }
     },
     "docker-home": {
+      "requiredCheck": "validate",
       "groups": ["common"],
       "deviations": {
         ".github/pull_request_template.md": "Popis nese navíc dopad sloučení na NAS a ruční kroky.",
