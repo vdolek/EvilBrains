@@ -11,7 +11,7 @@ requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 | Cesta | Obsah |
 | --- | --- |
 | [base/](base/) | soubory, které mají repozitáře stejné; cesta uvnitř skupiny je cesta v cíli |
-| [templates/](templates/) | předlohy, které si nová aplikace vyplní: `CLAUDE.md`, README, CI, publikace image, Dependabot, nasazení |
+| [templates/](templates/) | předlohy, které si nová aplikace vyplní: `CLAUDE.md`, README, CI, publikace image, Renovate, nasazení |
 | [manifest.json](manifest.json) | který repozitář bere které skupiny a kde se smí lišit |
 | [scripts/sync.mjs](scripts/sync.mjs) | porovná repozitář se základem, nebo do něj základ zapíše |
 | [github/](github/) | pravidla větví a štítky pro nastavení GitHubu |
@@ -43,4 +43,4 @@ node scripts/sync.mjs check EvilQuiz ../EvilQuiz
 ```
 
 Skript vypíše chybějící a odlišné soubory a akce, které nejsou připnuté na commit. Verze připnutých
-akcí a nástrojů .NET neporovnává, protože je v každém repozitáři posouvá Dependabot.
+akcí a nástrojů .NET neporovnává, protože je v každém repozitáři posouvá Renovate.

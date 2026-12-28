@@ -13,7 +13,7 @@
    ```
 
    Doplní se místa v `<…>`: `CLAUDE.md`, `README.md`, `deploy/README.md`. V `CI.yml` a
-   `dependabot.yml` zůstanou jen kroky a skupiny, které aplikace má. V `Docker.yml` se oprávnění
+   `renovate.json` zůstanou jen kroky a skupiny, které aplikace má. V `Docker.yml` se oprávnění
    volaného CI zúží na ta, která potřebuje. U .NET se v `Dockerfile` doplní sestavení
    frontendu a název assembly ([SHR-0015](adr/shared/SHR-0015-predkompilovany-image-dotnet.md)). Do `.gitignore`
    a `.dockerignore` se přidají výstupy sestavení.

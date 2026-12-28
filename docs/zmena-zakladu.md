@@ -32,7 +32,7 @@ Společná ADR z `docs/adr/shared/` se kopírují sama, viz
   `docs/adr/README.md` po rejstřík nebo `src/.editorconfig` po `# Project-specific`. Zbytek je vlastní
   a `write` ho zachová. Když v souboru nadpis chybí, `write` ho přeskočí a skončí chybou; nadpis se
   nejdřív srovná ručně.
-- Verze připnutých akcí a nástrojů v `dotnet-tools.json` se neporovnávají, posouvá je Dependabot.
+- Verze připnutých akcí a nástrojů v `dotnet-tools.json` se neporovnávají, posouvá je Renovate.
 - Přípravu prostředí aplikace v .NET doplňuje `.claude/hooks/session-start.project.sh`.
 - Soubor z `templates/` si aplikace vyplní a dál se neporovnává.
 - Když se repozitář smí v souboru ze své skupiny lišit, má v `manifest.json` záznam v `deviations`
