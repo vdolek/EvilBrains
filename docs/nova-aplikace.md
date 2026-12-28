@@ -18,6 +18,10 @@
    frontendu a název assembly ([SHR-0015](adr/shared/SHR-0015-predkompilovany-image-dotnet.md)). Do `.gitignore`
    a `.dockerignore` se přidají výstupy sestavení.
 
+   Úloha `image` v `CI.yml` sestaví image, spustí ho a zeptá se aplikace. U .NET potřebuje službu
+   `postgres` v `deploy/docker-compose.dev.yml`, s databází pojmenovanou po aplikaci, a `/health/ready`.
+   Bez backendu potřebuje `/healthz` na portu 8080.
+
    Projekt hostu v .NET zapíná předkompilaci a nepouští do image vývojové nastavení:
 
    ```xml

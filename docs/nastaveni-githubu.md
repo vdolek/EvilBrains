@@ -17,6 +17,7 @@ Kontrolní seznam pro každý repozitář. Nastavení mění vlastník.
 - [master.json](../github/rulesets/master.json): jen squash, schválení vlastníkem kódu, uzavřené
   konverzace, úspěšná kontrola `Lint, Build and Test`, větev nejde založit, smazat ani přepsat.
   Kontrola se jmenuje podle úlohy v `CI.yml`; docker-home má `validate`.
+  U aplikací se po importu přidá druhá povinná kontrola `Build and start the image`.
 - [docs-images.json](../github/rulesets/docs-images.json): větev se snímky nejde smazat ani přepsat.
   Jen u aplikací.
 
