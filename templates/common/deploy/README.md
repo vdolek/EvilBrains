@@ -15,7 +15,7 @@ nepublikuje.
 
 | Spouštěč | Tagy |
 | --- | --- |
-| Push do `master` | `edge`, `master-<sha>` |
+| Push do `master`, který mění i něco mimo `docs/adr/` | `edge`, `master-<sha>` |
 | Týdně, v pondělí 03:17 UTC, z `master` bez cache sestavení | `edge` |
 | Publikovaný release `v1.2.3` | `1.2.3`, `1.2`, `1`, `latest` |
 | Publikovaný prerelease | jen verze, nikdy `latest` |

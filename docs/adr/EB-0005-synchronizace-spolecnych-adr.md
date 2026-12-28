@@ -48,7 +48,8 @@ nic nepřidává.
 - Kdo získá klíč App, může do `master` cílových repozitářů sloučit cokoli kromě změn workflow, tedy
   i změnu, která se nasadí na NAS. Klíč se ruší v nastavení App.
 - Bypass neumí omezit složku a platí i pro povinné kontroly. Obojí hlídá jen workflow.
-- Sloučení v aplikaci spustí sestavení `edge` a nasazení na staging.
+- Aplikace na pull requestu synchronizace přeskočí sestavení a testy a po sloučení nesestaví `edge`
+  ([SHR-0007](shared/SHR-0007-ci-a-zavislosti.md), [SHR-0008](shared/SHR-0008-image-verze-a-vydani.md)).
 - Čekání na kontroly stojí placené minuty.
 - Ruční úprava kopie vydrží nejvýš do dalšího běhu.
 
