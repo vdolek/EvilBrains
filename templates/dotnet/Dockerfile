@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
 
-ARG DOTNET_VERSION=11.0
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831 AS sdk
 
 # Only what the restore reads: with no project file changed the output is byte for byte the same, so
 # the COPY of it below keeps its cache key and the restore stays cached.
-FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION} AS projects
+FROM sdk AS projects
 COPY src/ /projects/
 RUN find /projects -type f \
         ! -name '*.csproj' \
@@ -15,7 +15,7 @@ RUN find /projects -type f \
 
 # <The stage that builds the frontend, where it needs Node.js.>
 
-FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION} AS build
+FROM sdk AS build
 
 # The SDK is resolved from the working directory, so it must hold global.json; elsewhere the pin is
 # silently ignored and the image builds on the base image's SDK.
@@ -49,7 +49,7 @@ RUN dotnet publish @@NAME@@.Host/@@NAME@@.Host.csproj \
         -p:SourceDate=${SOURCE_DATE} \
         -p:BuildDate=${BUILD_DATE}
 
-FROM mcr.microsoft.com/dotnet/aspnet:${DOTNET_VERSION}-alpine AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine@sha256:2ed709f1f77e0d3fd033bbf28d8b183ad636e0fe7aae11eb6a58c78b5d5ea11c AS final
 
 # The Alpine image turns globalization off and carries no ICU, which silently makes every culture aware
 # comparison ordinal, and it carries no time zones.
