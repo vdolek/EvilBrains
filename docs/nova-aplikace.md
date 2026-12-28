@@ -67,7 +67,8 @@
    vlastní soubory v `.claude/rules/`.
 7. **Nastavení GitHubu** podle [nastaveni-githubu.md](nastaveni-githubu.md). Kontrola v pravidlech
    větve jde vybrat, až jednou proběhne. Prostředí `docker-home` omezené na větev
-   `master` musí existovat před prvním sloučením, jinak ho GitHub založí bez omezení.
+   `master` musí existovat před prvním sloučením, jinak ho GitHub založí bez omezení. Totéž platí
+   pro prostředí `automerge` a App pro slučování; repozitář se přidá i do instalace Renovate.
    GitHub App pro synchronizaci se do repozitáře nainstaluje a
    dostane bypass podle [synchronizace-adr.md](synchronizace-adr.md). Teprve potom se do záznamu v
    [manifest.json](../manifest.json) doplní `requiredCheck` se jménem povinné kontroly, pull requestem
