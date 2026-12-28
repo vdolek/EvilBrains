@@ -35,6 +35,7 @@ Každá odpověď aplikace, i chybová, nese:
 - Hlavičky nastavuje aplikace a proxy je nepřepisuje. Jen `Strict-Transport-Security` posílá proxy,
   protože na ní končí TLS.
 - Rozšíření zapíše aplikace do svého ADR.
+- `X-Robots-Tag` k sadě přidává [ADR-0030](0030-zakaz-vyhledavacu.md).
 
 ## Zvažované alternativy
 
