@@ -47,7 +47,7 @@ export function splitAt(text, heading) {
   return index < 0 ? { shared: text, own: '' } : { shared: text.slice(0, index), own: text.slice(index) };
 }
 
-// Dependabot moves the pins and the versions of the .NET tools in every repository on its own, so they are
+// Renovate moves the pins and the versions of the .NET tools in every repository on its own, so they are
 // never a difference.
 export function withoutPins(text) {
   return text.replace(PINNED_ACTION, '$1$2@pin').replace(TOOL_VERSION, '$1$2$3version$4');

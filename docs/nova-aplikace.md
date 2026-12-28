@@ -13,10 +13,14 @@
    ```
 
    Doplní se místa v `<…>`: `CLAUDE.md`, `README.md`, `deploy/README.md`. V `CI.yml` a
-   `dependabot.yml` zůstanou jen kroky a skupiny, které aplikace má. V `Docker.yml` se oprávnění
+   `renovate.json` zůstanou jen kroky a skupiny, které aplikace má. V `Docker.yml` se oprávnění
    volaného CI zúží na ta, která potřebuje. U .NET se v `Dockerfile` doplní sestavení
    frontendu a název assembly ([SHR-0015](adr/shared/SHR-0015-predkompilovany-image-dotnet.md)). Do `.gitignore`
    a `.dockerignore` se přidají výstupy sestavení.
+
+   Úloha `image` v `CI.yml` sestaví image, spustí ho a zeptá se aplikace. U .NET potřebuje službu
+   `postgres` v `deploy/docker-compose.dev.yml`, s databází pojmenovanou po aplikaci, a `/health/ready`.
+   Bez backendu potřebuje `/healthz` na portu 8080.
 
    Projekt hostu v .NET zapíná předkompilaci a nepouští do image vývojové nastavení:
 
@@ -63,7 +67,8 @@
    vlastní soubory v `.claude/rules/`.
 7. **Nastavení GitHubu** podle [nastaveni-githubu.md](nastaveni-githubu.md). Kontrola v pravidlech
    větve jde vybrat, až jednou proběhne. Prostředí `docker-home` omezené na větev
-   `master` musí existovat před prvním sloučením, jinak ho GitHub založí bez omezení.
+   `master` musí existovat před prvním sloučením, jinak ho GitHub založí bez omezení. Totéž platí
+   pro prostředí `automerge` a App pro slučování; repozitář se přidá i do instalace Renovate.
    GitHub App pro synchronizaci se do repozitáře nainstaluje a
    dostane bypass podle [synchronizace-adr.md](synchronizace-adr.md). Teprve potom se do záznamu v
    [manifest.json](../manifest.json) doplní `requiredCheck` se jménem povinné kontroly, pull requestem
