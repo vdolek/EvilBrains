@@ -44,6 +44,12 @@ jobs:
       - name: Check that this repository follows its own base
         run: node scripts/sync.mjs check EvilBrains .
 
+      - name: Check the shared ADRs
+        run: node scripts/adr.mjs lint
+
+      - name: Check the ADR references
+        run: node .github/scripts/check-adr-references.mjs
+
       - name: Check the shell scripts
         run: git ls-files -z '*.sh' | xargs -0 shellcheck
 

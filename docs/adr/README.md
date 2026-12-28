@@ -69,3 +69,4 @@ Rozhodnutí o tomto repozitáři. Originály společných ADR jsou v [shared/](s
 | [EB-0002](EB-0002-repozitar-mluvi-jen-o-sobe.md) | Repozitář aplikace mluví jen o své aplikaci | Dokumentace a pravidla repozitáře | 2026-12-26 | Platí |
 | [EB-0003](EB-0003-kod-se-nesdili.md) | Kód se mezi aplikacemi nesdílí | Architektura | 2026-12-26 | Platí |
 | [EB-0004](EB-0004-co-zustava-ruzne.md) | Technologie frontendu a vzhled zůstávají různé | Frontend a UI | 2026-12-26 | Platí |
+| [EB-0005](EB-0005-synchronizace-spolecnych-adr.md) | Společná ADR se kopírují a slučují automaticky | Dokumentace a pravidla repozitáře | 2026-12-28 | Platí |

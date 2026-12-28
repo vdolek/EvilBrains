@@ -18,6 +18,9 @@
    tady v `docs/adr/shared/` a repozitáře dostanou kopii.
 4. `check` potom nehlásí žádný rozdíl.
 
+Společná ADR z `docs/adr/shared/` se kopírují sama, viz
+[synchronizace-adr.md](synchronizace-adr.md).
+
 ## Co je kopie a co ne
 
 - Soubor z `base/` je v cíli doslova stejný. Pravidlo jen pro jednu aplikaci má vlastní soubor
