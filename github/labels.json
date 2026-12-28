@@ -2,5 +2,14 @@
   { "name": "agent-in-progress", "color": "FBCA04", "description": "An agent is working on it / Pracuje na něm agent" },
   { "name": "agent-done", "color": "0E8A16", "description": "Waiting for the owner's review and merge / Čeká na review a sloučení vlastníkem" },
   { "name": "waiting-for-agent", "color": "1D76DB", "description": "Waiting for an agent to take it over / Čeká, až ho převezme agent" },
-  { "name": "ci-failed", "color": "D93F0B", "description": "CI failed / CI neprošlo" }
+  { "name": "ci-failed", "color": "D93F0B", "description": "CI failed / CI neprošlo" },
+  { "name": "postponed", "color": "596999", "description": "Work put off for later / Odložená práce" },
+  { "name": "bug", "color": "d73a4a", "description": "Something isn't working / Něco nefunguje" },
+  { "name": "enhancement", "color": "a2eeef", "description": "New feature or request / Nová funkce nebo požadavek" },
+  { "name": "invalid", "color": "e4e669", "description": "This doesn't seem right / Tohle není v pořádku" },
+  { "name": "wontfix", "color": "ffffff", "description": "This will not be worked on / Tomu se věnovat nebudeme" },
+  { "name": "duplicate", "color": "cfd3d7", "description": "This issue or pull request already exists / Takové issue nebo pull request už existuje" },
+  { "name": "renovate", "color": "ededed", "description": "A dependency update from Renovate / Aktualizace závislosti od Renovate" },
+  { "name": "major", "color": "ededed", "description": "A major version, merged by the owner / Hlavní verze, slučuje ji vlastník" },
+  { "name": "automerge", "color": "0e8a16", "description": "Merged by the workflow after a successful CI / Po úspěšné CI ho sloučí workflow" }
 ]
