@@ -16,7 +16,6 @@ concurrency:
   group: adr-sync
 
 jobs:
-  # One job waits for all repositories at once: a private repository pays every job as a whole minute
   sync:
     name: Sync the shared ADRs
     if: vars.ADR_SYNC_ENABLED == 'true' && github.ref == 'refs/heads/master'

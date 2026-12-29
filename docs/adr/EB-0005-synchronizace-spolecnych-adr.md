@@ -50,7 +50,6 @@ nic nepřidává.
 - Bypass neumí omezit složku a platí i pro povinné kontroly. Obojí hlídá jen workflow.
 - Aplikace na pull requestu synchronizace přeskočí sestavení a testy a po sloučení nesestaví `edge`
   ([SHR-0007](shared/SHR-0007-ci-a-zavislosti.md), [SHR-0008](shared/SHR-0008-image-verze-a-vydani.md)).
-- Čekání na kontroly stojí placené minuty.
 - Ruční úprava kopie vydrží nejvýš do dalšího běhu.
 
 ## Zdroje

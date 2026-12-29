@@ -15,7 +15,6 @@ env:
   ACTIONLINT_IMAGE: rhysd/actionlint:1.7.12
 
 jobs:
-  # One job: a private repository pays every job as a whole minute
   ci:
     name: Lint, Build and Test
     runs-on: ubuntu-latest
