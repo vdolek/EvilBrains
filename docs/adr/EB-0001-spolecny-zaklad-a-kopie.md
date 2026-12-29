@@ -12,7 +12,7 @@ jiná se zlepšila jen v novější aplikaci. Totéž pravidlo mělo tři zněn�
 
 ## Rozhodnutí
 
-- Co má být ve všech repozitářích stejné, má vzor v tomto soukromém repozitáři.
+- Co má být ve všech repozitářích stejné, má vzor v tomto repozitáři.
 - Repozitář aplikace drží vlastní kopii a funguje bez něj.
 - Změna jde nejdřív do vzoru. Po schválení ji repozitář převezme pull requestem.
 - Co má aplikace navíc jen pro sebe, zůstává v ní.
@@ -21,8 +21,8 @@ jiná se zlepšila jen v novější aplikaci. Totéž pravidlo mělo tři zněn�
 
 ## Zvažované alternativy
 
-- Odkaz místo kopie: AI v repozitáři aplikace potřebuje pravidla přímo v něm a veřejný repozitář
-  nemůže volat workflow ze soukromého.
+- Odkaz místo kopie: AI v repozitáři aplikace potřebuje pravidla přímo v něm a repozitář
+  má fungovat bez vzoru.
 - Bez vzoru: repozitáře by se dál rozcházely.
 
 ## Důsledky

@@ -7,21 +7,22 @@
   },
   "repositories": {
     "EvilBrains": {
-      "groups": ["common", "repository", "limits-node"]
+      "groups": ["common", "repository", "limits-node", "license"],
+      "variables": { "COPYRIGHT_YEARS": "2026" }
     },
     "EvilCase": {
       "requiredCheck": "Lint, Build and Test",
-      "groups": ["common", "repository", "app", "subproject", "dotnet"],
+      "groups": ["common", "repository", "app", "license", "subproject", "dotnet"],
       "variables": { "COPYRIGHT_YEARS": "2025-2026" }
     },
     "EvilQuiz": {
       "requiredCheck": "Lint, Build and Test",
-      "groups": ["common", "repository", "app", "subproject", "frontend", "limits-node"],
+      "groups": ["common", "repository", "app", "license", "subproject", "frontend", "limits-node"],
       "variables": { "COPYRIGHT_YEARS": "2025-2026" }
     },
     "EvilStock": {
       "requiredCheck": "Lint, Build and Test",
-      "groups": ["common", "repository", "app", "subproject", "dotnet"],
+      "groups": ["common", "repository", "app", "license", "subproject", "dotnet"],
       "variables": { "COPYRIGHT_YEARS": "2026" }
     },
     "docker-home": {

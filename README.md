@@ -3,6 +3,10 @@
 Společný základ aplikací EvilCase, EvilQuiz a EvilStock a repozitáře docker-home: pravidla pro AI,
 šablony a workflow GitHubu, skripty a pravidla dokumentace. Vychází z něj i každá další aplikace.
 
+> **Proprietární software, všechna práva vyhrazena.** Repozitář je veřejný ke čtení, ne k užití.
+> Žádné právo software spouštět, kopírovat, měnit ani šířit se neuděluje; viz
+> [LICENSE.txt](LICENSE.txt). Než cokoli použijete, zeptejte se.
+
 Každý repozitář má vlastní kopii. Změna jde nejdřív sem a po schválení ji repozitáře převezmou pull
 requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 
@@ -26,7 +30,8 @@ requestem ([docs/zmena-zakladu.md](docs/zmena-zakladu.md)).
 | --- | --- | --- |
 | `common` | psaní, práce s GitHubem, šablony pull requestu a review, štítky, ADR, notifikace | všechny repozitáře |
 | `repository` | pravidla o instrukcích, limit instrukcí, plánování změn, šablony issues, slučování Renovate | aplikace a tento repozitář |
-| `app` | společná pravidla kódu, testů, frontendu a obrazovek, snímky, ikony, licence, spuštění nasazení | aplikace |
+| `app` | společná pravidla kódu, testů, frontendu a obrazovek, snímky, ikony, spuštění nasazení | aplikace |
+| `license` | licence | aplikace a tento repozitář |
 | `subproject` | předávání obecných změn do EvilBrains | podřízené projekty |
 | `dotnet` | pravidla C#, serveru a logování, styl kódu, nástroje, zámek a kontrola délky instrukcí, příprava prostředí, šablona SDD | aplikace v .NET |
 | `frontend` | příprava prostředí | aplikace bez backendu |

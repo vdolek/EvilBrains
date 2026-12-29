@@ -3,7 +3,7 @@
 1. **Repozitář.** Založí ho vlastník pod účtem `vdolek`, s větví `master`, a dá přístup účtu
    EvilBrainsBot. Veřejný je, jen když v něm nebude nic tajného
    ([SHR-0010](adr/shared/SHR-0010-verejne-repozitare-bez-licence.md)).
-2. **Záznam v [manifest.json](../manifest.json).** Skupiny `common`, `repository`, `app`, `subproject`
+2. **Záznam v [manifest.json](../manifest.json).** Skupiny `common`, `repository`, `app`, `license`, `subproject`
    a podle technologie `dotnet`, nebo `frontend` a `limits-node`; `COPYRIGHT_YEARS` pro licenci. Zkratka
    repozitáře pro jeho ADR se doplní mezi vlastní ADR ve [scripts/adr.mjs](../scripts/adr.mjs). Jde pull requestem sem.
 3. **Základ a předlohy.** V klonu nového repozitáře:

@@ -212,7 +212,7 @@ export function writeShared(repository, files) {
   return changes;
 }
 
-// EvilBrains may be named as the parent project, its private repository may not.
+// EvilBrains may be named as the parent project, its repository may not.
 export function applicationsOf(root) {
   const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'));
   return Object.keys(manifest.repositories)
